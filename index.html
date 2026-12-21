@@ -3524,21 +3524,49 @@ window.A139Ld=A139Ld;
 @media(max-width:1000px){#anatomy-vault .av-pair{grid-template-columns:1fr 64px 1fr}#anatomy-vault .av-node{width:44px;height:44px}#anatomy-vault .av-node svg{width:20px;height:20px}#anatomy-vault .av-art{height:128px}#anatomy-vault .av-brand b{font-size:1.15rem}}
 @media(max-width:600px){#anatomy-vault .av-pair{grid-template-columns:1fr;grid-template-rows:auto 84px auto}#anatomy-vault .av-node{width:56px;height:56px}#anatomy-vault .av-node svg{width:24px;height:24px}#anatomy-vault .av-art{height:150px}#anatomy-vault .av-bridge::before{left:50%;right:auto;top:0;bottom:0;width:2px;height:auto;margin:0 0 0 -1px;background:linear-gradient(#38bdf8,#2dd4bf)}#anatomy-vault .av-bridge::after{left:50%;top:0;margin:0 0 0 -4.5px;animation-name:av-run-v}}
 @media(prefers-reduced-motion:reduce){#anatomy-vault *,#anatomy-vault *::before,#anatomy-vault *::after{animation:none!important;transition:none!important}}
-</style>
+/* animated card illustrations */
+#anatomy-vault .na-sheet,#anatomy-vault .na-top{transform-box:fill-box;transform-origin:50% 100%}
+#anatomy-vault .na-s3{animation:na-fan3 6s ease-in-out infinite}
+#anatomy-vault .na-s2{animation:na-fan2 6s ease-in-out infinite}
+#anatomy-vault .na-top{animation:na-lift 6s ease-in-out infinite}
+#anatomy-vault .na-l{stroke-dasharray:1;stroke-dashoffset:1;animation:na-draw 6s ease-in-out infinite;animation-delay:calc(.5s + var(--i)*.25s)}
+#anatomy-vault .na-pen{stroke-dasharray:1;stroke-dashoffset:1;animation:na-draw 6s ease-in-out infinite}
+#anatomy-vault .na-tick{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:na-pop 6s ease-in-out infinite}
+@keyframes na-fan3{0%,10%{transform:rotate(0)}30%,80%{transform:rotate(-9deg)}100%{transform:rotate(0)}}
+@keyframes na-fan2{0%,10%{transform:rotate(0)}30%,80%{transform:rotate(5deg)}100%{transform:rotate(0)}}
+@keyframes na-lift{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes na-draw{0%,8%{stroke-dashoffset:1}38%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+@keyframes na-pop{0%,45%{transform:scale(0)}55%{transform:scale(1.25)}62%,85%{transform:scale(1)}100%{transform:scale(0)}}
+#anatomy-vault .va-orb{transform-box:fill-box;transform-origin:center;animation:va-spin 14s linear infinite}
+#anatomy-vault .va-btn{transform-box:fill-box;transform-origin:center;animation:va-beat 2.4s ease-in-out infinite}
+#anatomy-vault .va-ring{transform-box:fill-box;transform-origin:center;animation:va-ripple 2.4s ease-out infinite}
+#anatomy-vault .va-bar{transform-box:fill-box;transform-origin:left center;animation:va-fill 7s linear infinite}
+#anatomy-vault .va-dot{animation:va-run 7s linear infinite}
+#anatomy-vault .av-art svg{animation:art-float 7s ease-in-out infinite}
+#anatomy-vault .av-art::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.12) 50%,transparent 65%);transform:translateX(-120%);animation:art-shine 6s ease-in-out infinite}
+#anatomy-vault a.av-card:hover #anatomy-vault .av-art svg{animation-duration:3s}
+@keyframes va-spin{to{transform:rotate(360deg)}}
+@keyframes va-beat{50%{transform:scale(1.1)}}
+@keyframes va-ripple{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.1);opacity:0}}
+@keyframes va-fill{0%{transform:scaleX(.04)}92%,100%{transform:scaleX(1)}}
+@keyframes va-run{0%{transform:translateX(0)}92%,100%{transform:translateX(132px)}}
+@keyframes art-float{50%{transform:translateY(-5px)}}
+@keyframes art-shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+@media(prefers-reduced-motion:reduce){#anatomy-vault .na-s3,#anatomy-vault .na-s2,#anatomy-vault .na-top,#anatomy-vault .na-l,#anatomy-vault .na-pen,#anatomy-vault .va-orb,#anatomy-vault .va-btn,#anatomy-vault .va-ring,#anatomy-vault .va-bar,#anatomy-vault .va-dot,#anatomy-vault .av-art svg,#anatomy-vault .av-art::after{animation:none!important}#anatomy-vault .na-l,#anatomy-vault .na-pen{stroke-dashoffset:0}#anatomy-vault .na-tick{transform:scale(1)}#anatomy-vault .na-s3{transform:rotate(-8deg)}#anatomy-vault .na-s2{transform:rotate(5deg)}#anatomy-vault .va-bar{transform:scaleX(.56)}#anatomy-vault .va-dot{transform:translateX(74px)}#anatomy-vault .va-ring{opacity:0}}</style>
 <div class="av-wrap">
 <div class="av-head"><span class="av-pill"><i></i>Two sites, one study library</span>
 <h2 id="avTitle">Notes to read. Anatomy to see.</h2>
 <p class="av-lead">AREA_139 is Ahmed Istiaq's free MBBS study library. Read the handwritten notes here, then watch the dissection and explore the 3D body in Anatomy Album.</p></div>
 <div class="av-pair">
 <div class="av-card here">
-<div class="av-art"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g transform="rotate(-8 150 80)"><rect x="92" y="26" width="116" height="112" rx="8" fill="#fff" opacity=".18"/></g><g transform="rotate(5 150 80)"><rect x="92" y="22" width="116" height="112" rx="8" fill="#fff" opacity=".3"/></g><rect x="92" y="18" width="116" height="112" rx="8" fill="#fff"/><g stroke="#9db4c0" stroke-width="1.4" opacity=".7"><path d="M104 56h92M104 70h92M104 84h92M104 98h60"/></g><path d="M104 40c8-10 14 8 22-2s12 6 20-2 10 4 18-1" fill="none" stroke="#e0484f" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+<div class="av-art"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="na-sheet na-s3"><rect x="92" y="26" width="116" height="112" rx="8" fill="#fff" opacity=".18"/></g><g class="na-sheet na-s2"><rect x="92" y="22" width="116" height="112" rx="8" fill="#fff" opacity=".3"/></g><g class="na-top"><rect x="92" y="18" width="116" height="112" rx="8" fill="#fff"/><g stroke="#9db4c0" stroke-width="1.6" stroke-linecap="round" fill="none"><path class="na-l" style="--i:0" pathLength="1" d="M104 56h92"/><path class="na-l" style="--i:1" pathLength="1" d="M104 70h92"/><path class="na-l" style="--i:2" pathLength="1" d="M104 84h92"/><path class="na-l" style="--i:3" pathLength="1" d="M104 98h60"/></g><path class="na-pen" pathLength="1" d="M104 40c8-10 14 8 22-2s12 6 20-2 10 4 18-1" fill="none" stroke="#e0484f" stroke-width="2.4" stroke-linecap="round"/><g class="na-tick"><circle cx="186" cy="110" r="9" fill="#2dd4bf"/><path d="M181.5 110l3.2 3.2 6-6.4" fill="none" stroke="#04121c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg></div>
 <div class="av-in"><div class="av-brand"><b>AREA_139</b><small>Free MBBS study library</small></div>
 <ul class="av-tags"><li>Handwritten notes</li><li>Books</li><li>Question banks</li></ul>
 <span class="av-you"><i></i>You are here</span></div>
 </div>
 <div class="av-bridge" aria-hidden="true"><span class="av-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg></span></div>
 <a class="av-card" href="https://ahmed-istiaq.github.io/Anatomy-album/" target="_blank" rel="noopener" aria-label="Open Anatomy Album">
-<div class="av-art"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="70" y="20" width="160" height="104" rx="12" fill="#07121c" stroke="#2dd4bf" stroke-opacity=".6"/><g fill="none" stroke="#2dd4bf" stroke-opacity=".35"><ellipse cx="150" cy="68" rx="46" ry="18"/><ellipse cx="150" cy="68" rx="46" ry="18" transform="rotate(60 150 68)"/><ellipse cx="150" cy="68" rx="46" ry="18" transform="rotate(120 150 68)"/></g><circle cx="150" cy="68" r="19" fill="#2dd4bf"/><path d="M144 58l16 10-16 10z" fill="#04121c"/><rect x="84" y="108" width="132" height="4" rx="2" fill="#2dd4bf" opacity=".25"/><rect x="84" y="108" width="74" height="4" rx="2" fill="#2dd4bf"/></svg></div>
+<div class="av-art"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="70" y="20" width="160" height="104" rx="12" fill="#07121c" stroke="#2dd4bf" stroke-opacity=".6"/><g class="va-orb" fill="none" stroke="#2dd4bf" stroke-opacity=".4"><ellipse cx="150" cy="68" rx="46" ry="18"/><ellipse cx="150" cy="68" rx="46" ry="18" transform="rotate(60 150 68)"/><ellipse cx="150" cy="68" rx="46" ry="18" transform="rotate(120 150 68)"/></g><circle class="va-ring" cx="150" cy="68" r="19" fill="none" stroke="#2dd4bf"/><circle class="va-btn" cx="150" cy="68" r="19" fill="#2dd4bf"/><path d="M144 58l16 10-16 10z" fill="#04121c"/><rect x="84" y="108" width="132" height="4" rx="2" fill="#2dd4bf" opacity=".25"/><rect class="va-bar" x="84" y="108" width="132" height="4" rx="2" fill="#2dd4bf"/><circle class="va-dot" cx="84" cy="110" r="4" fill="#fff"/></svg></div>
 <div class="av-in"><div class="av-brand"><b>Anatomy Album</b><small>Dissection videos and 3D anatomy</small></div>
 <ul class="av-tags"><li>Dissection videos</li><li>3D body</li><li>VisceraX guide</li></ul>
 <span class="av-go">Open Anatomy Album <span aria-hidden="true">&#8599;</span></span></div>
