@@ -998,6 +998,31 @@ body.overflow-x-hidden{overflow-x:clip!important;overflow-y:visible!important}
 .mjw{display:inline-block;vertical-align:middle;width:min(100%,170px);aspect-ratio:643/189;background:currentColor;-webkit-mask:url(assets/website/mj-wordmark.png) left center/contain no-repeat;mask:url(assets/website/mj-wordmark.png) left center/contain no-repeat}
 .mm-title .mjw{width:150px}
 header nav a,header a[href*="t.me"],header a[href*="t.me"] *{white-space:nowrap}
+
+/* Question Bank: subject sub-sections */
+.qb-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}.qb-chips::-webkit-scrollbar{display:none}
+.qb-chip{flex:none;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#cbd5e1;font:600 12px/1 inherit;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s;--ac:#38bdf8}
+.qb-chip .material-symbols-outlined{font-size:16px;width:16px;height:16px;overflow:hidden;color:var(--ac)}.qb-gi .material-symbols-outlined,.qb-arr .material-symbols-outlined{width:22px;height:22px;overflow:hidden;font-size:22px;line-height:22px}.qb-arr .material-symbols-outlined{width:18px;height:18px;font-size:18px;line-height:18px}
+.qb-chip b{font:600 10px/1 "JetBrains Mono",ui-monospace,monospace;padding:3px 6px;border-radius:99px;background:rgba(255,255,255,.08);color:#94a3b8}
+.qb-chip:hover{border-color:color-mix(in srgb,var(--ac) 55%,transparent);color:#fff;transform:translateY(-1px)}
+.qb-chip.on{background:color-mix(in srgb,var(--ac) 20%,transparent);border-color:color-mix(in srgb,var(--ac) 65%,transparent);color:#fff;box-shadow:0 0 18px -4px var(--ac)}
+.qb-chip.on b{background:var(--ac);color:#04111f}
+.qb-groups{display:flex;flex-direction:column;gap:18px}
+.qb-group{position:relative;padding:16px 16px 12px;border-radius:26px;border:1px solid color-mix(in srgb,var(--ac) 28%,rgba(255,255,255,.08));background:linear-gradient(150deg,color-mix(in srgb,var(--ac) 11%,transparent),rgba(7,14,29,.35) 55%);overflow:hidden}
+.qb-group::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 4px 4px 0;background:var(--ac);box-shadow:0 0 14px var(--ac)}
+.qb-group[hidden]{display:none}
+.qb-group:not(:has(.note-card:not(.hidden))){display:none}
+.qb-gh{display:flex;align-items:center;gap:12px;margin:0 0 14px 6px}
+.qb-gi{flex:none;overflow:hidden;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:color-mix(in srgb,var(--ac) 18%,transparent);border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);color:var(--ac);box-shadow:0 0 18px -4px var(--ac)}
+.qb-gt{flex:1;min-width:0}.qb-gt h3{margin:0;font:700 17px/1.2 "Space Grotesk","Plus Jakarta Sans",sans-serif;color:#fff}.qb-gt p{margin:3px 0 0;font-size:12px;color:#94a3b8}
+.qb-gc{flex:none;padding:4px 10px;border-radius:99px;font:600 10px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 40%,transparent);background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.qb-ga{flex:none;display:flex;gap:6px}
+.qb-arr{flex:none;overflow:hidden;width:32px;height:32px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#cbd5e1;cursor:pointer;transition:background .2s,border-color .2s}
+.qb-arr:hover{background:color-mix(in srgb,var(--ac) 18%,transparent);border-color:var(--ac);color:#fff}.qb-arr .material-symbols-outlined{font-size:18px}
+.qb-group .note-card{border-color:color-mix(in srgb,var(--ac) 18%,rgba(255,255,255,.1))}
+.qb-group .note-card:hover{border-color:var(--ac)}
+@media(max-width:640px){.qb-group{padding:14px 12px 10px;border-radius:22px}.qb-gh{margin-left:4px;gap:10px}.qb-gt p{font-size:11.5px}.qb-gc{display:none}.qb-gt h3{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.qb-chip{transition:none}}
 .mjw-nav{gap:12px;flex:none}.mjw-nav>*{flex:none}
 .mjw-nav .mjw{width:132px;height:40px;aspect-ratio:auto;color:#fff;transition:color .2s,filter .2s}.mjw-nav:hover .mjw{color:#7dd3fc;filter:drop-shadow(0 0 10px rgba(56,189,248,.45))}
 .top .who .mjw{width:128px;height:38px;aspect-ratio:auto;color:inherit}
@@ -3202,7 +3227,7 @@ window.A139Ld=A139Ld;
 </article>
 </div>
 </section>
-<!-- 4. QUESTION BANK SECTION -->
+<!-- 4. QUESTION BANK SECTION: grouped by subject. #track-others only holds newly uploaded posts. -->
 <section class="category-block flex flex-col gap-4" data-category="others" id="section-QB">
 <div class="flex items-center justify-between">
 <div class="flex items-center gap-3">
@@ -3212,26 +3237,21 @@ window.A139Ld=A139Ld;
 <div>
 <div class="flex items-center gap-2">
 <h2 class="font-display font-bold text-lg text-white">Question Bank</h2>
-<span class="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-indigo-300 font-mono text-[10px]">7 SILDE SETS</span>
+<span class="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-indigo-300 font-mono text-[10px]">11 SETS</span>
 </div>
 <p class="text-xs text-slate-400">Important questions designed for focused practice, exam preparation, and quick revision.</p>
 </div>
 </div>
-<div class="flex items-center gap-1.5">
-<button class="carousel-btn w-8 h-8 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 flex items-center justify-center text-slate-300 hover:text-white transition-all cursor-pointer" data-dir="prev" data-track="track-others" title="Previous" type="button">
-<span class="material-symbols-outlined text-[18px]">chevron_left</span>
-</button>
-<button class="carousel-btn w-8 h-8 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 flex items-center justify-center text-slate-300 hover:text-white transition-all cursor-pointer" data-dir="next" data-track="track-others" title="Next" type="button">
-<span class="material-symbols-outlined text-[18px]">chevron_right</span>
-</button>
 </div>
-</div>
-<div class="carousel-track flex items-stretch gap-4 overflow-x-auto scroll-smooth pb-2" id="track-others">
-<!--Card 1 [20/09/26]-->
+<div class="qb-chips" role="group" aria-label="Choose a subject"><button type="button" class="qb-chip on" data-qb="all" aria-pressed="true"><span>All subjects</span><b>11</b></button><button type="button" class="qb-chip" data-qb="prof" aria-pressed="false" style="--ac:#fbbf24"><span class="material-symbols-outlined">workspace_premium</span><span>1st Prof compiled</span><b>1</b></button><button type="button" class="qb-chip" data-qb="anatomy" aria-pressed="false" style="--ac:#38bdf8"><span class="material-symbols-outlined">accessibility_new</span><span>Anatomy</span><b>4</b></button><button type="button" class="qb-chip" data-qb="histo" aria-pressed="false" style="--ac:#a78bfa"><span class="material-symbols-outlined">biotech</span><span>Histology &amp; Embryology</span><b>1</b></button><button type="button" class="qb-chip" data-qb="physio" aria-pressed="false" style="--ac:#fb7185"><span class="material-symbols-outlined">monitor_heart</span><span>Physiology</span><b>3</b></button><button type="button" class="qb-chip" data-qb="biochem" aria-pressed="false" style="--ac:#2dd4bf"><span class="material-symbols-outlined">science</span><span>Biochemistry</span><b>2</b></button></div>
+<div class="qb-groups">
+<section class="qb-group" data-qb-group="prof" style="--ac:#fbbf24" aria-label="1st Prof compiled question banks">
+<header class="qb-gh"><span class="qb-gi"><span class="material-symbols-outlined">workspace_premium</span></span><div class="qb-gt"><h3>1st Prof compiled</h3><p>Every subject together, last 10 years</p></div><span class="qb-gc">1 set</span><div class="qb-ga"><button class="carousel-btn qb-arr" data-dir="prev" data-track="track-qb-prof" title="Previous" type="button"><span class="material-symbols-outlined">chevron_left</span></button><button class="carousel-btn qb-arr" data-dir="next" data-track="track-qb-prof" title="Next" type="button"><span class="material-symbols-outlined">chevron_right</span></button></div></header>
+<div class="carousel-track flex items-stretch gap-4 overflow-x-auto scroll-smooth pb-2" id="track-qb-prof">
 <article class="note-card min-w-[300px] max-w-[300px] sm:min-w-[340px] sm:max-w-[340px] flex flex-col rounded-2xl bg-[#0d1527]/60 border border-white/10 hover:border-sky-400/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(56,189,248,0.15)] group overflow-hidden" data-tags="Question Bank QB 1st prof RMU written" data-title="RMU 1st Prof Written Question Bank" id="rmu-1st-prof-written-qb">
 <div class="relative h-44 w-full bg-[#070e1d] overflow-hidden border-b border-white/10">
 <img decoding="async" loading="lazy" alt="Hand-drawn Brachial Plexus schematic" class="w-full h-full object-cover brightness-90 group-hover:brightness-100 group-hover:scale-105 transition-all duration-300" src="assets/QB/RMU_1st_prof_written_QB.png"/>
-<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#030712]/85 border border-white/10 backdrop-blur-md text-sky-400 font-mono text-[10px]">PROF (QB)</span>
+<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#030712]/85 border border-white/10 backdrop-blur-md text-sky-400 font-mono text-[10px]">All subjects · Prof</span>
 </div>
 <div class="p-4 flex flex-col justify-between flex-grow gap-3">
 <div class="space-y-1.5">
@@ -3247,11 +3267,14 @@ window.A139Ld=A139Ld;
 </div>
 </div>
 </article>
-<!--Card 2 [20/09/26]-->
+</div></section>
+<section class="qb-group" data-qb-group="anatomy" style="--ac:#38bdf8" aria-label="Anatomy question banks">
+<header class="qb-gh"><span class="qb-gi"><span class="material-symbols-outlined">accessibility_new</span></span><div class="qb-gt"><h3>Anatomy</h3><p>Viva cards and term questions</p></div><span class="qb-gc">4 sets</span><div class="qb-ga"><button class="carousel-btn qb-arr" data-dir="prev" data-track="track-qb-anatomy" title="Previous" type="button"><span class="material-symbols-outlined">chevron_left</span></button><button class="carousel-btn qb-arr" data-dir="next" data-track="track-qb-anatomy" title="Next" type="button"><span class="material-symbols-outlined">chevron_right</span></button></div></header>
+<div class="carousel-track flex items-stretch gap-4 overflow-x-auto scroll-smooth pb-2" id="track-qb-anatomy">
 <article class="note-card min-w-[300px] max-w-[300px] sm:min-w-[340px] sm:max-w-[340px] flex flex-col rounded-2xl bg-[#0d1527]/60 border border-white/10 hover:border-sky-400/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(56,189,248,0.15)] group overflow-hidden" data-tags="Question Bank QB 1st prof RMU viva Anatomy Thorax" data-title="THORAX Prof Viva Card Questions" id="thorax-prof-viva-cards">
 <div class="relative h-44 w-full bg-[#070e1d] overflow-hidden border-b border-white/10">
 <img decoding="async" loading="lazy" alt="Hand-drawn Brachial Plexus schematic" class="w-full h-full object-cover brightness-90 group-hover:brightness-100 group-hover:scale-105 transition-all duration-300" src="assets/QB/Thorax_prof.png"/>
-<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#030712]/85 border border-white/10 backdrop-blur-md text-sky-400 font-mono text-[10px]">PROF (QB)</span>
+<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#030712]/85 border border-white/10 backdrop-blur-md text-sky-400 font-mono text-[10px]">Anatomy · Viva</span>
 </div>
 <div class="p-4 flex flex-col justify-between flex-grow gap-3">
 <div class="space-y-1.5">
@@ -3267,11 +3290,10 @@ window.A139Ld=A139Ld;
 </div>
 </div>
 </article>
-<!--Card 3 [20/09/26]-->
 <article class="note-card min-w-[300px] max-w-[300px] sm:min-w-[340px] sm:max-w-[340px] flex flex-col rounded-2xl bg-[#0d1527]/60 border border-white/10 hover:border-sky-400/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(56,189,248,0.15)] group overflow-hidden" data-tags="Question Bank QB 1st prof RMU viva Anatomy Abdomen" data-title="ABDOMEN Prof Viva Card Questions" id="abdomen-prof-viva-cards">
 <div class="relative h-44 w-full bg-[#070e1d] overflow-hidden border-b border-white/10">
 <img decoding="async" loading="lazy" alt="Hand-drawn Brachial Plexus schematic" class="w-full h-full object-cover brightness-90 group-hover:brightness-100 group-hover:scale-105 transition-all duration-300" src="assets/QB/abdomen_prof.png"/>
-<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#030712]/85 border border-white/10 backdrop-blur-md text-sky-400 font-mono text-[10px]">PROF (QB)</span>
+<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#030712]/85 border border-white/10 backdrop-blur-md text-sky-400 font-mono text-[10px]">Anatomy · Viva</span>
 </div>
 <div class="p-4 flex flex-col justify-between flex-grow gap-3">
 <div class="space-y-1.5">
@@ -3287,11 +3309,10 @@ window.A139Ld=A139Ld;
 </div>
 </div>
 </article>
-<!--Card 4 [21/09/26]-->
 <article class="note-card min-w-[300px] max-w-[300px] sm:min-w-[340px] sm:max-w-[340px] flex flex-col rounded-2xl bg-[#0d1527]/60 border border-white/10 hover:border-sky-400/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(56,189,248,0.15)] group overflow-hidden" data-tags="Question Bank QB 1st prof RMU viva Anatomy Head Neck" data-title="Head-Neck Prof Viva Card Questions" id="head-neck-prof-viva-cards">
 <div class="relative h-44 w-full bg-[#070e1d] overflow-hidden border-b border-white/10">
 <img decoding="async" loading="lazy" alt="Hand-drawn Brachial Plexus schematic" class="w-full h-full object-cover brightness-90 group-hover:brightness-100 group-hover:scale-105 transition-all duration-300" src="assets/QB/head-neck_prof.png"/>
-<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#030712]/85 border border-white/10 backdrop-blur-md text-sky-400 font-mono text-[10px]">PROF (QB)</span>
+<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#030712]/85 border border-white/10 backdrop-blur-md text-sky-400 font-mono text-[10px]">Anatomy · Viva</span>
 </div>
 <div class="p-4 flex flex-col justify-between flex-grow gap-3">
 <div class="space-y-1.5">
@@ -3307,7 +3328,6 @@ window.A139Ld=A139Ld;
 </div>
 </div>
 </article>
-<!--Card 1-->
 <article class="note-card min-w-[300px] max-w-[300px] sm:min-w-[340px] sm:max-w-[340px] flex flex-col rounded-2xl bg-[#0d1527]/60 border border-white/10 hover:border-sky-400/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(56,189,248,0.15)] group overflow-hidden" data-tags="Question Bank QB Anatomy 1st first term" data-title="Anatomy Question Bank (1st Term)">
 <div class="relative h-44 w-full bg-[#070e1d] overflow-hidden border-b border-white/10">
 <img decoding="async" loading="lazy" alt="Hand-drawn Brachial Plexus schematic" class="w-full h-full object-cover brightness-90 group-hover:brightness-100 group-hover:scale-105 transition-all duration-300" src="assets/QB/ana.jpg"/>
@@ -3327,11 +3347,14 @@ window.A139Ld=A139Ld;
 </div>
 </div>
 </article>
-<!--Card 2-->
+</div></section>
+<section class="qb-group" data-qb-group="histo" style="--ac:#a78bfa" aria-label="Histology and Embryology question banks">
+<header class="qb-gh"><span class="qb-gi"><span class="material-symbols-outlined">biotech</span></span><div class="qb-gt"><h3>Histology &amp; Embryology</h3><p>Term questions</p></div><span class="qb-gc">1 set</span><div class="qb-ga"><button class="carousel-btn qb-arr" data-dir="prev" data-track="track-qb-histo" title="Previous" type="button"><span class="material-symbols-outlined">chevron_left</span></button><button class="carousel-btn qb-arr" data-dir="next" data-track="track-qb-histo" title="Next" type="button"><span class="material-symbols-outlined">chevron_right</span></button></div></header>
+<div class="carousel-track flex items-stretch gap-4 overflow-x-auto scroll-smooth pb-2" id="track-qb-histo">
 <article class="note-card min-w-[300px] max-w-[300px] sm:min-w-[340px] sm:max-w-[340px] flex flex-col rounded-2xl bg-[#0d1527]/60 border border-white/10 hover:border-sky-400/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(56,189,248,0.15)] group overflow-hidden" data-tags="Question QB Bank embryo embryology Histo 1st first term" data-title="Histotology &amp; Embryology QB (1st Term)">
 <div class="relative h-44 w-full bg-[#070e1d] overflow-hidden border-b border-white/10">
 <img decoding="async" loading="lazy" alt="Hand-drawn Brachial Plexus schematic" class="w-full h-full object-cover brightness-90 group-hover:brightness-100 group-hover:scale-105 transition-all duration-300" src="assets/QB/histo-em.jpg"/>
-<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#030712]/85 border border-white/10 backdrop-blur-md text-sky-400 font-mono text-[10px]">Anatomy (QB)</span>
+<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#030712]/85 border border-white/10 backdrop-blur-md text-sky-400 font-mono text-[10px]">Histology (QB)</span>
 </div>
 <div class="p-4 flex flex-col justify-between flex-grow gap-3">
 <div class="space-y-1.5">
@@ -3347,47 +3370,10 @@ window.A139Ld=A139Ld;
 </div>
 </div>
 </article>
-<!--Card 3-->
-<article class="note-card min-w-[300px] max-w-[300px] sm:min-w-[340px] sm:max-w-[340px] flex flex-col rounded-2xl bg-[#0d1527]/60 border border-white/10 hover:border-sky-400/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(56,189,248,0.15)] group overflow-hidden" data-tags="Question QB Bank Biochemistry 1st first term" data-title="Biochemistry Question Bank (1st Term)">
-<div class="relative h-44 w-full bg-[#070e1d] overflow-hidden border-b border-white/10">
-<img decoding="async" loading="lazy" alt="Hand-drawn Brachial Plexus schematic" class="w-full h-full object-cover brightness-90 group-hover:brightness-100 group-hover:scale-105 transition-all duration-300" src="assets/QB/bio.jpg"/>
-<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#030712]/85 border border-white/10 backdrop-blur-md text-sky-400 font-mono text-[10px]">Biochemistry (QB)</span>
-</div>
-<div class="p-4 flex flex-col justify-between flex-grow gap-3">
-<div class="space-y-1.5">
-<h3 class="font-display font-bold text-sm sm:text-base text-white group-hover:text-sky-300 transition-colors">Biochemistry Question Bank(1st Term)</h3>
-<p class="text-xs text-slate-400 line-clamp-2">concise collection of high-yield facts and essential concepts of 1st term Biochemistry for quick revision.</p>
-</div>
-<div class="pt-2.5 flex items-center justify-between border-t border-white/5">
-<span class="text-[11px] text-slate-400 font-mono">Complete pdf atlas</span>
-<a class="inline-flex items-center gap-1 text-sky-400 hover:text-sky-300 text-xs font-semibold cursor-pointer transition-colors" href="https://t.me/medinote_139/103" rel="noopener noreferrer" target="_blank">
-<span class="">Open in Telegram</span>
-<span class="material-symbols-outlined text-[14px]">arrow_outward</span>
-</a>
-</div>
-</div>
-</article>
-<!--Card 4-->
-<article class="note-card min-w-[300px] max-w-[300px] sm:min-w-[340px] sm:max-w-[340px] flex flex-col rounded-2xl bg-[#0d1527]/60 border border-white/10 hover:border-sky-400/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(56,189,248,0.15)] group overflow-hidden" data-tags="Question QB Bank Biochemistry 2nd second term" data-title="Biochemistry Question Bank (2nd Term)">
-<div class="relative h-44 w-full bg-[#070e1d] overflow-hidden border-b border-white/10">
-<img decoding="async" loading="lazy" alt="Hand-drawn Brachial Plexus schematic" class="w-full h-full object-cover brightness-90 group-hover:brightness-100 group-hover:scale-105 transition-all duration-300" src="assets/QB/bio.jpg"/>
-<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#030712]/85 border border-white/10 backdrop-blur-md text-sky-400 font-mono text-[10px]">Biochemistry (QB)</span>
-</div>
-<div class="p-4 flex flex-col justify-between flex-grow gap-3">
-<div class="space-y-1.5">
-<h3 class="font-display font-bold text-sm sm:text-base text-white group-hover:text-sky-300 transition-colors">Biochemistry Question Bank(2nd Term)</h3>
-<p class="text-xs text-slate-400 line-clamp-2">concise collection of high-yield facts and essential concepts of 2nd term Biochemistry for quick revision.</p>
-</div>
-<div class="pt-2.5 flex items-center justify-between border-t border-white/5">
-<span class="text-[11px] text-slate-400 font-mono">Complete pdf atlas</span>
-<a class="inline-flex items-center gap-1 text-sky-400 hover:text-sky-300 text-xs font-semibold cursor-pointer transition-colors" href="https://t.me/medinote_139/143" rel="noopener noreferrer" target="_blank">
-<span class="">Open in Telegram</span>
-<span class="material-symbols-outlined text-[14px]">arrow_outward</span>
-</a>
-</div>
-</div>
-</article>
-<!--Card 5-->
+</div></section>
+<section class="qb-group" data-qb-group="physio" style="--ac:#fb7185" aria-label="Physiology question banks">
+<header class="qb-gh"><span class="qb-gi"><span class="material-symbols-outlined">monitor_heart</span></span><div class="qb-gt"><h3>Physiology</h3><p>Item-wise and term questions</p></div><span class="qb-gc">3 sets</span><div class="qb-ga"><button class="carousel-btn qb-arr" data-dir="prev" data-track="track-qb-physio" title="Previous" type="button"><span class="material-symbols-outlined">chevron_left</span></button><button class="carousel-btn qb-arr" data-dir="next" data-track="track-qb-physio" title="Next" type="button"><span class="material-symbols-outlined">chevron_right</span></button></div></header>
+<div class="carousel-track flex items-stretch gap-4 overflow-x-auto scroll-smooth pb-2" id="track-qb-physio">
 <article class="note-card min-w-[300px] max-w-[300px] sm:min-w-[340px] sm:max-w-[340px] flex flex-col rounded-2xl bg-[#0d1527]/60 border border-white/10 hover:border-sky-400/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(56,189,248,0.15)] group overflow-hidden" data-tags="Question QB Bank physiology 1st first term card item-wise" data-title="Physiology QB Item wise (Card-1)">
 <div class="relative h-44 w-full bg-[#070e1d] overflow-hidden border-b border-white/10">
 <img decoding="async" loading="lazy" alt="Hand-drawn Brachial Plexus schematic" class="w-full h-full object-cover brightness-90 group-hover:brightness-100 group-hover:scale-105 transition-all duration-300" src="assets/QB/physio.jpg"/>
@@ -3407,7 +3393,6 @@ window.A139Ld=A139Ld;
 </div>
 </div>
 </article>
-<!--Card 6-->
 <article class="note-card min-w-[300px] max-w-[300px] sm:min-w-[340px] sm:max-w-[340px] flex flex-col rounded-2xl bg-[#0d1527]/60 border border-white/10 hover:border-sky-400/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(56,189,248,0.15)] group overflow-hidden" data-tags="Question QB Bank Physiology 1st first term" data-title="Physiology Question Bank (1st Term)">
 <div class="relative h-44 w-full bg-[#070e1d] overflow-hidden border-b border-white/10">
 <img decoding="async" loading="lazy" alt="Hand-drawn Brachial Plexus schematic" class="w-full h-full object-cover brightness-90 group-hover:brightness-100 group-hover:scale-105 transition-all duration-300" src="assets/QB/physio.jpg"/>
@@ -3427,7 +3412,6 @@ window.A139Ld=A139Ld;
 </div>
 </div>
 </article>
-<!--Card 7-->
 <article class="note-card min-w-[300px] max-w-[300px] sm:min-w-[340px] sm:max-w-[340px] flex flex-col rounded-2xl bg-[#0d1527]/60 border border-white/10 hover:border-sky-400/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(56,189,248,0.15)] group overflow-hidden" data-tags="Question QB Bank Physiology 2nd second term" data-title="Physiology Question Bank (2nd Term)">
 <div class="relative h-44 w-full bg-[#070e1d] overflow-hidden border-b border-white/10">
 <img decoding="async" loading="lazy" alt="Hand-drawn Brachial Plexus schematic" class="w-full h-full object-cover brightness-90 group-hover:brightness-100 group-hover:scale-105 transition-all duration-300" src="assets/QB/physio.jpg"/>
@@ -3447,6 +3431,52 @@ window.A139Ld=A139Ld;
 </div>
 </div>
 </article>
+</div></section>
+<section class="qb-group" data-qb-group="biochem" style="--ac:#2dd4bf" aria-label="Biochemistry question banks">
+<header class="qb-gh"><span class="qb-gi"><span class="material-symbols-outlined">science</span></span><div class="qb-gt"><h3>Biochemistry</h3><p>Term questions</p></div><span class="qb-gc">2 sets</span><div class="qb-ga"><button class="carousel-btn qb-arr" data-dir="prev" data-track="track-qb-biochem" title="Previous" type="button"><span class="material-symbols-outlined">chevron_left</span></button><button class="carousel-btn qb-arr" data-dir="next" data-track="track-qb-biochem" title="Next" type="button"><span class="material-symbols-outlined">chevron_right</span></button></div></header>
+<div class="carousel-track flex items-stretch gap-4 overflow-x-auto scroll-smooth pb-2" id="track-qb-biochem">
+<article class="note-card min-w-[300px] max-w-[300px] sm:min-w-[340px] sm:max-w-[340px] flex flex-col rounded-2xl bg-[#0d1527]/60 border border-white/10 hover:border-sky-400/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(56,189,248,0.15)] group overflow-hidden" data-tags="Question QB Bank Biochemistry 1st first term" data-title="Biochemistry Question Bank (1st Term)">
+<div class="relative h-44 w-full bg-[#070e1d] overflow-hidden border-b border-white/10">
+<img decoding="async" loading="lazy" alt="Hand-drawn Brachial Plexus schematic" class="w-full h-full object-cover brightness-90 group-hover:brightness-100 group-hover:scale-105 transition-all duration-300" src="assets/QB/bio.jpg"/>
+<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#030712]/85 border border-white/10 backdrop-blur-md text-sky-400 font-mono text-[10px]">Biochemistry (QB)</span>
+</div>
+<div class="p-4 flex flex-col justify-between flex-grow gap-3">
+<div class="space-y-1.5">
+<h3 class="font-display font-bold text-sm sm:text-base text-white group-hover:text-sky-300 transition-colors">Biochemistry Question Bank(1st Term)</h3>
+<p class="text-xs text-slate-400 line-clamp-2">concise collection of high-yield facts and essential concepts of 1st term Biochemistry for quick revision.</p>
+</div>
+<div class="pt-2.5 flex items-center justify-between border-t border-white/5">
+<span class="text-[11px] text-slate-400 font-mono">Complete pdf atlas</span>
+<a class="inline-flex items-center gap-1 text-sky-400 hover:text-sky-300 text-xs font-semibold cursor-pointer transition-colors" href="https://t.me/medinote_139/103" rel="noopener noreferrer" target="_blank">
+<span class="">Open in Telegram</span>
+<span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+</a>
+</div>
+</div>
+</article>
+<article class="note-card min-w-[300px] max-w-[300px] sm:min-w-[340px] sm:max-w-[340px] flex flex-col rounded-2xl bg-[#0d1527]/60 border border-white/10 hover:border-sky-400/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(56,189,248,0.15)] group overflow-hidden" data-tags="Question QB Bank Biochemistry 2nd second term" data-title="Biochemistry Question Bank (2nd Term)">
+<div class="relative h-44 w-full bg-[#070e1d] overflow-hidden border-b border-white/10">
+<img decoding="async" loading="lazy" alt="Hand-drawn Brachial Plexus schematic" class="w-full h-full object-cover brightness-90 group-hover:brightness-100 group-hover:scale-105 transition-all duration-300" src="assets/QB/bio.jpg"/>
+<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#030712]/85 border border-white/10 backdrop-blur-md text-sky-400 font-mono text-[10px]">Biochemistry (QB)</span>
+</div>
+<div class="p-4 flex flex-col justify-between flex-grow gap-3">
+<div class="space-y-1.5">
+<h3 class="font-display font-bold text-sm sm:text-base text-white group-hover:text-sky-300 transition-colors">Biochemistry Question Bank(2nd Term)</h3>
+<p class="text-xs text-slate-400 line-clamp-2">concise collection of high-yield facts and essential concepts of 2nd term Biochemistry for quick revision.</p>
+</div>
+<div class="pt-2.5 flex items-center justify-between border-t border-white/5">
+<span class="text-[11px] text-slate-400 font-mono">Complete pdf atlas</span>
+<a class="inline-flex items-center gap-1 text-sky-400 hover:text-sky-300 text-xs font-semibold cursor-pointer transition-colors" href="https://t.me/medinote_139/143" rel="noopener noreferrer" target="_blank">
+<span class="">Open in Telegram</span>
+<span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+</a>
+</div>
+</div>
+</article>
+</div></section>
+<section class="qb-group qb-more" data-qb-group="more" style="--ac:#94a3b8" aria-label="Newly added question banks">
+<header class="qb-gh"><span class="qb-gi"><span class="material-symbols-outlined">new_releases</span></span><div class="qb-gt"><h3>New additions</h3><p>Freshly uploaded question banks</p></div><div class="qb-ga"><button class="carousel-btn qb-arr" data-dir="prev" data-track="track-others" title="Previous" type="button"><span class="material-symbols-outlined">chevron_left</span></button><button class="carousel-btn qb-arr" data-dir="next" data-track="track-others" title="Next" type="button"><span class="material-symbols-outlined">chevron_right</span></button></div></header>
+<div class="carousel-track flex items-stretch gap-4 overflow-x-auto scroll-smooth pb-2" id="track-others"></div></section>
 </div>
 <!-- TELEGRAM COMMUNITY JOIN BANNER (Screen 2 Cyberpunk Aesthetic) -->
 <section class="relative rounded-3xl bg-gradient-to-r from-[#0c1a3a] via-[#09142b] to-[#040915] border border-sky-500/30 p-6 sm:p-8 shadow-[0_12px_40px_rgba(0,0,0,0.6)] overflow-hidden">
@@ -6593,4 +6623,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
+<script>
+/* Question Bank: subject chips show one subject or all of them */
+(function(){var sec=document.getElementById('section-QB');if(!sec)return;var chips=sec.querySelectorAll('.qb-chip');
+function pick(k){chips.forEach(function(c){var on=c.dataset.qb===k;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)});
+sec.querySelectorAll('.qb-group').forEach(function(g){g.hidden=!(k==='all'||g.dataset.qbGroup===k)})}
+chips.forEach(function(c){c.addEventListener('click',function(){pick(c.dataset.qb)})});})();
+</script>
 </body></html>
