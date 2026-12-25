@@ -997,6 +997,11 @@ body.overflow-x-hidden{overflow-x:clip!important;overflow-y:visible!important}
 .mm-brand-txt{display:flex;flex-direction:column;min-width:0}
 .mjw{display:inline-block;vertical-align:middle;width:min(100%,170px);aspect-ratio:643/189;background:currentColor;-webkit-mask:url(assets/website/mj-wordmark.png) left center/contain no-repeat;mask:url(assets/website/mj-wordmark.png) left center/contain no-repeat}
 .mm-title .mjw{width:150px}
+header nav a,header>div>a:last-child{white-space:nowrap}
+.mjw-nav .mjw{width:150px;height:44px;aspect-ratio:auto;color:#fff;transition:color .2s,filter .2s}.mjw-nav:hover .mjw{color:#7dd3fc;filter:drop-shadow(0 0 10px rgba(56,189,248,.45))}
+.top .who .mjw{width:128px;height:38px;aspect-ratio:auto;color:inherit}
+.dhead .mjw{width:150px;height:44px;aspect-ratio:auto}
+.lx-rt b .mjw{width:200px;height:58px;aspect-ratio:auto}
 .mm-title{font-family:'Space Grotesk','Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:700;color:#fff;letter-spacing:-.01em;line-height:1.15}
 .mm-sub{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.06em;color:#7dd3fc;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mobileMenuClose{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#cbd5e1;cursor:pointer;transition:background .2s,transform .3s,color .2s}
@@ -1618,16 +1623,7 @@ window.A139Ld=A139Ld;
 <header class="fixed top-0 inset-x-0 z-50 px-4 pt-3 pb-2 pointer-events-none">
 <div class="pointer-events-auto mx-auto bg-[#0b1021]/80 backdrop-blur-xl border border-white/10 rounded-full px-4 sm:px-6 py-2.5 shadow-[0_8px_32px_rgba(0,0,0,0.6)] flex items-center justify-between gap-4 transition-all duration-300 max-w-7xl">
 <!-- Brand & Identity Monogram -->
-<a class="group flex items-center gap-3 focus:outline-none cursor-pointer" data-path="about" href="https://ahmed-istiaq.github.io/ahmeds_portfolio/">
-<div class="w-9 h-9 rounded-full bg-gradient-to-tr from-sky-500/20 to-indigo-500/20 border border-sky-400/40 flex items-center justify-center text-sky-400 group-hover:scale-105 group-hover:border-sky-400 group-hover:shadow-[0_0_16px_rgba(56,189,248,0.5)] transition-all duration-300 overflow-hidden"><img decoding="async" loading="lazy" alt="Ahmed Istiaq Logo" class="w-full h-full object-cover rounded-full" src="assets/website/photo_2026-07-11_22-48-50.jpg"/></div>
-<div class="flex flex-col">
-<div class="flex items-center gap-1.5">
-<span class="font-display text-[15px] font-bold text-white group-hover:text-sky-300 transition-colors tracking-tight">Ahmed Istiaq</span>
-<span class="w-3.5 h-3.5 rounded-full bg-sky-500/20 border border-sky-400/60 flex items-center justify-center text-[9px] text-sky-300 font-bold">✓</span>
-</div>
-<span class="text-[10px] font-mono text-slate-400 tracking-wider">RpMC-54 · SYSTEMS</span>
-</div>
-</a>
+<a class="group flex items-center focus:outline-none cursor-pointer mjw-nav" data-path="about" href="https://ahmed-istiaq.github.io/ahmeds_portfolio/" aria-label="Ahmed’s MedJournal"><span class="mjw" role="img" aria-label="Ahmed’s MedJournal"></span></a>
 <!-- Central Nav Pills -->
 <nav class="hidden md:flex items-center gap-1 bg-[#030712]/60 border border-white/5 rounded-full p-1 shadow-inner backdrop-blur-md">
 <a class="px-3.5 py-1.5 rounded-full text-slate-300 text-xs font-medium hover:text-white hover:bg-white/5 transition-all cursor-pointer" data-path="about" href="https://ahmed-istiaq.github.io/" target="_blank">Overview </a>
@@ -1646,7 +1642,7 @@ window.A139Ld=A139Ld;
 </button>
 <a class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold text-xs transition-all duration-300 shadow-[0_0_20px_rgba(56,189,248,0.35)] hover:shadow-[0_0_25px_rgba(56,189,248,0.6)] cursor-pointer" href="https://t.me/medinote_139" rel="noopener noreferrer" target="_blank">
 <svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.121l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.922z"></path></svg>
-<span class="">Ahmed’s MedJournal</span>
+<span class="">Join Telegram</span>
 </a>
 <!-- Mobile navigation (modern drawer) -->
 <button aria-controls="mobileMenuPanel" aria-expanded="false" aria-label="Open navigation menu" id="mobileMenuBtn" type="button">
@@ -6129,13 +6125,13 @@ setTimeout(refreshCarousels,1000);
 <header class="top">
   <button id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><span class="bars"><i></i><i></i><i></i></span><span class="mlabel">Menu</span></button>
   <button id="revBtn" class="rev" type="button" aria-pressed="false" aria-label="Reverse scroll direction"><span class="material-symbols-outlined">swap_vert</span><span class="rl">Reverse scroll</span></button>
-  <a class="who" href="#" aria-label="Ahmed Istiaq, home"><b>Ahmed Istiaq</b><img src="assets/website/logo.jpg" alt=""></a>
+  <a class="who" href="#" aria-label="Ahmed’s MedJournal, home"><span class="mjw" role="img" aria-label="Ahmed’s MedJournal"></span></a>
 </header>
 
 <div id="marq" hidden aria-label="Recent posts"><div class="mq-label"><span>LATEST</span></div><div class="mq-view"><div class="mq-track" id="mqTrack"></div></div></div>
 <div id="veil"></div>
 <aside id="drawer" aria-hidden="true">
-  <div class="dhead"><img src="assets/website/logo.jpg" alt=""><div><b>Ahmed Istiaq</b><small>Ahmed’s MedJournal · MediNote</small></div></div>
+  <div class="dhead"><div><span class="mjw" role="img" aria-label="Ahmed’s MedJournal"></span><small>MediNote library</small></div></div>
   <label class="dsearch"><span class="material-symbols-outlined">search</span><input class="qs" type="search" placeholder="Search books and notes" aria-label="Search all shelves"></label>
   <em class="hits"></em>
   <nav id="dnav"></nav>
@@ -6173,7 +6169,7 @@ setTimeout(refreshCarousels,1000);
           <img src="assets/website/logo.jpg" alt="">
           <div class="lx-rt">
             <div class="lx-rm"><em>OFFICIAL REPOSITORY</em><small>LIVE FEED</small></div>
-            <b>Ahmed’s MedJournal</b><span>Ahmed Istiaq's Clinical Archive</span>
+            <b><span class="mjw" role="img" aria-label="Ahmed’s MedJournal"></span></b><span>Ahmed Istiaq's Clinical Archive</span>
             <a class="lx-join" href="https://t.me/medinote_139" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-telegram"/></svg>Join Channel<span class="material-symbols-outlined">arrow_forward</span></a>
             <div class="lx-row"><a class="lx-view" href="https://t.me/medinote_139" target="_blank" rel="noopener noreferrer"><span class="material-symbols-outlined">play_arrow</span>View Channel</a><button type="button" id="notifyBtn" class="lx-notify"><svg class="ico"><use href="#i-bell"/></svg><span class="t">Enable notifications</span></button></div>
           </div>

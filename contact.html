@@ -19,8 +19,8 @@ a{color:var(--sky);text-decoration:none}a:hover{color:#bae6fd}
 .hd{position:sticky;top:0;z-index:20;padding:12px 14px 6px}
 .hd-in{max-width:960px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px 8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(11,16,33,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 32px rgba(0,0,0,.55)}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;font:700 15px/1 "Space Grotesk","Plus Jakarta Sans",sans-serif;letter-spacing:-.01em}
-.brand img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid rgba(56,189,248,.5);box-shadow:0 0 14px rgba(56,189,248,.35)}
-.mjw{display:block;width:128px;aspect-ratio:643/189;background:currentColor;-webkit-mask:url(assets/website/mj-wordmark.png) left center/contain no-repeat;mask:url(assets/website/mj-wordmark.png) left center/contain no-repeat}
+.brand img{display:none;width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid rgba(56,189,248,.5);box-shadow:0 0 14px rgba(56,189,248,.35)}
+.mjw{display:block;width:150px;aspect-ratio:643/189;background:currentColor;-webkit-mask:url(assets/website/mj-wordmark.png) left center/contain no-repeat;mask:url(assets/website/mj-wordmark.png) left center/contain no-repeat}
 .brand small{display:block;margin-top:3px;font:500 9.5px/1 "JetBrains Mono",monospace;letter-spacing:.12em;color:#7dd3fc;text-transform:uppercase}
 .nv{display:flex;gap:4px;align-items:center}
 .nv a{padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:#cbd5e1;transition:.2s}
@@ -77,7 +77,7 @@ main{max-width:960px;margin:0 auto;padding:26px 16px 60px;display:grid;gap:14px}
 @media(prefers-reduced-motion:reduce){.sec,.cc,.eyebrow i{animation:none!important}.sec,.cc{transition:none}}
 </style></head><body>
 <header class="hd"><div class="hd-in">
-<a class="brand" href="index.html"><img src="assets/website/logo.jpg" alt="Ahmed’s MedJournal logo"><span><span class="mjw" role="img" aria-label="Ahmed’s MedJournal"></span><small>MediNote Archive</small></span></a>
+<a class="brand" href="index.html"><span><span class="mjw" role="img" aria-label="Ahmed’s MedJournal"></span><small>MediNote Archive</small></span></a>
 <nav class="nv" aria-label="Pages"><a href="about.html">About</a><a href="contact.html" class=on>Contact</a><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a><a class="home" href="index.html"><span class="ms">home</span>Library</a></nav>
 </div></header>
 <div class="hero"><div class="hero-ico"><span class="ms">forum</span></div><br>
