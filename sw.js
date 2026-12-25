@@ -13,14 +13,14 @@ self.addEventListener('push', event => {
     data = event.data ? event.data.json() : {};
   } catch (_) {
     data = {
-      title: 'AREA_139',
+      title: 'Ahmed’s MedJournal',
       body: event.data
         ? event.data.text()
         : 'A new post has been published.'
     };
   }
 
-  const title = data.title || 'AREA_139';
+  const title = data.title || 'Ahmed’s MedJournal';
 
   const options = {
     body: data.body || 'A new post has been published.',
@@ -72,14 +72,14 @@ self.addEventListener('notificationclick', (event) => {
       includeUncontrolled: true
     });
 
-    // Find an already-open AREA_139 window
+    // Find an already-open Ahmed’s MedJournal window
     const open = wins.find((c) =>
       c.url.startsWith(self.registration.scope)
     );
 
     if (open) {
 
-      // Focus the existing AREA_139 window
+      // Focus the existing Ahmed’s MedJournal window
       try {
         await open.focus();
       } catch (_) {}
@@ -105,7 +105,7 @@ self.addEventListener('notificationclick', (event) => {
       return;
     }
 
-    // No AREA_139 window is open → open a new one
+    // No Ahmed’s MedJournal window is open → open a new one
     return clients.openWindow(target);
 
   })());
