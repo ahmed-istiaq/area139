@@ -1023,6 +1023,19 @@ header nav a,header a[href*="t.me"],header a[href*="t.me"] *{white-space:nowrap}
 .qb-group .note-card:hover{border-color:var(--ac)}
 @media(max-width:640px){.qb-group{padding:14px 12px 10px;border-radius:22px}.qb-gh{margin-left:4px;gap:10px}.qb-gt p{font-size:11.5px}.qb-gc{display:none}.qb-gt h3{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.qb-chip{transition:none}}
+
+.qba-list{display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
+.qba-row{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:18px;border:1px solid color-mix(in srgb,var(--ac) 40%,rgba(255,255,255,.1));background:linear-gradient(150deg,color-mix(in srgb,var(--ac) 9%,transparent),rgba(255,255,255,.02))}
+.qba-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.qba-top .admin-input{flex:1 1 180px;min-width:0}
+.qba-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;overflow:hidden;font-size:20px;color:var(--ac);background:color-mix(in srgb,var(--ac) 16%,transparent);border:1px solid color-mix(in srgb,var(--ac) 40%,transparent)}
+.qba-btns{display:flex;gap:6px;margin-left:auto}.qba-btns .admin-secondary{padding:7px 11px;min-width:0}
+.qba-opts{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;color:#94a3b8}.qba-opts label{display:inline-flex;align-items:center;gap:8px}
+.qba-opts select.admin-input{width:auto;padding:6px 10px}.qba-opts input[type=color]{width:38px;height:30px;padding:0;border:1px solid rgba(255,255,255,.15);border-radius:8px;background:none;cursor:pointer}
+.qba-n{margin-left:auto;font:600 10px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--ac)}
+.qba-h{margin:22px 0 4px;color:#fff;font:700 15px "Space Grotesk",sans-serif}
+.qba-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.qba-card{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);font-size:12px;color:#e2e8f0}
+.qba-save{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}#qbMsg{font-size:12px;color:#94a3b8}.qba-err{color:#fca5a5!important}
 .mjw-nav{gap:12px;flex:none}.mjw-nav>*{flex:none}
 .mjw-nav .mjw{width:132px;height:40px;aspect-ratio:auto;color:#fff;transition:color .2s,filter .2s}.mjw-nav:hover .mjw{color:#7dd3fc;filter:drop-shadow(0 0 10px rgba(56,189,248,.45))}
 .top .who .mjw{width:128px;height:38px;aspect-ratio:auto;color:inherit}
@@ -3875,6 +3888,7 @@ window.A139Ld=A139Ld;
 <button class="admin-tab" data-admin-tab="customization" type="button">Post Customization</button>
 <button class="admin-tab" data-admin-tab="drafts" type="button">Drafts</button>
 <button class="admin-tab" data-admin-tab="categories" type="button">Categories</button>
+<button class="admin-tab" data-admin-tab="subsections" type="button">Subsections</button>
 <button class="ml-auto admin-tab text-red-300" id="adminSignOut" type="button">Sign out</button>
 </div>
 <div class="p-5 sm:p-7" id="adminNewPostTab">
@@ -3998,6 +4012,11 @@ window.A139Ld=A139Ld;
 <button class="admin-secondary" id="refreshDraftsBtn" type="button">Refresh</button>
 </div>
 <div class="space-y-2" id="adminDraftsList"></div>
+</div>
+<div class="hidden p-5 sm:p-7" id="adminSubsectionsTab">
+<div class="mb-4"><h3 class="text-white font-display font-bold text-base">Question Bank subsections</h3>
+<p class="text-xs text-slate-400">Add, rename, colour, reorder or delete the subject panels in the Question Bank, then choose which subsection each card belongs to.</p></div>
+<div id="qbAdminBody"></div>
 </div>
 <div class="hidden p-5 sm:p-7" id="adminCategoriesTab">
 <div class="flex items-center justify-between mb-4">
@@ -5037,9 +5056,9 @@ $('adminSignOut')?.addEventListener('click',async()=>{
 
 document.querySelectorAll('.admin-tab[data-admin-tab]').forEach(b=>b.addEventListener('click',()=>{
  document.querySelectorAll('.admin-tab[data-admin-tab]').forEach(x=>x.classList.remove('active'));b.classList.add('active');
- ['newPost','customization','drafts','categories'].forEach(t=>$('admin'+t[0].toUpperCase()+t.slice(1)+'Tab')?.classList.add('hidden'));
+ ['newPost','customization','drafts','categories','subsections'].forEach(t=>$('admin'+t[0].toUpperCase()+t.slice(1)+'Tab')?.classList.add('hidden'));
  $('admin'+b.dataset.adminTab[0].toUpperCase()+b.dataset.adminTab.slice(1)+'Tab')?.classList.remove('hidden');
- if(b.dataset.adminTab==='customization')renderAdminPosts();if(b.dataset.adminTab==='drafts')renderAdminDrafts();if(b.dataset.adminTab==='categories')renderAdminCategories();
+ if(b.dataset.adminTab==='customization')renderAdminPosts();if(b.dataset.adminTab==='drafts')renderAdminDrafts();if(b.dataset.adminTab==='categories')renderAdminCategories();if(b.dataset.adminTab==='subsections'){qbDraft=null;renderAdminSubsections()}
 }));
 
 $('postForm')?.addEventListener('submit',async e=>{
@@ -5868,6 +5887,103 @@ sb.auth.onAuthStateChange((event,session)=>{ setTimeout(()=>verifySession(),0); 
    try{if(sharedPostId())openSharedPost({silent:true});else spReveal()}catch(_){spReveal()}
  }
 })();
+/* ===== Question Bank subsections: shown on the site, managed in Admin > Subsections ===== */
+window.__qbMod=true;
+const QB_ICONS=['workspace_premium','accessibility_new','biotech','monitor_heart','science','neurology','pulmonology','cardiology','stethoscope','vaccines','medication','genetics','bloodtype','microbiology','psychology','menu_book','quiz','school','folder','star'];
+const QB_DEFAULTS=[
+ {slug:'prof',name:'1st Prof compiled',caption:'Every subject together, last 10 years',icon:'workspace_premium',accent:'#fbbf24'},
+ {slug:'anatomy',name:'Anatomy',caption:'Viva cards and term questions',icon:'accessibility_new',accent:'#38bdf8'},
+ {slug:'histo',name:'Histology & Embryology',caption:'Term questions',icon:'biotech',accent:'#a78bfa'},
+ {slug:'physio',name:'Physiology',caption:'Item-wise and term questions',icon:'monitor_heart',accent:'#fb7185'},
+ {slug:'biochem',name:'Biochemistry',caption:'Term questions',icon:'science',accent:'#2dd4bf'}
+];
+let qbSubs=null,qbMap={},qbSel='all',qbBusy=false;
+const qbSection=()=>$('section-QB');
+const qbEff=()=>(qbSubs&&qbSubs.length?qbSubs:QB_DEFAULTS).map((s,i)=>Object.assign({position:i},s));
+const qbColor=v=>/^#[0-9a-fA-F]{6}$/.test(v||'')?v:'#38bdf8';
+const qbIcon=v=>QB_ICONS.includes(v)?v:'folder';
+function qbDefaultSlug(c){const t=(c.dataset.title||c.querySelector('h3')?.textContent||'').toLowerCase();
+ if(/rmu 1st prof/.test(t))return 'prof';if(/viva card|^anatomy/.test(t))return 'anatomy';if(/histo|embryo/.test(t))return 'histo';if(/^physiology/.test(t))return 'physio';if(/^biochem/.test(t))return 'biochem';return '';}
+function qbSlugOf(c,slugs){const k=c.dataset.postId||'';let s=k&&qbMap[k];
+ if(!s&&c.dataset.static==='1')s=qbDefaultSlug(c);
+ return s&&slugs.has(s)?s:'';}
+const qbArrow=(d,t)=>`<button class="carousel-btn qb-arr" data-dir="${d}" data-track="${t}" title="${d==='prev'?'Previous':'Next'}" type="button"><span class="material-symbols-outlined">chevron_${d==='prev'?'left':'right'}</span></button>`;
+function qbGroupHtml(s,tid,n){return `<section class="qb-group" data-qb-group="${esc(s.slug)}" style="--ac:${qbColor(s.accent)}" aria-label="${esc(s.name)} question banks"><header class="qb-gh"><span class="qb-gi"><span class="material-symbols-outlined">${qbIcon(s.icon)}</span></span><div class="qb-gt"><h3>${esc(s.name)}</h3>${s.caption?`<p>${esc(s.caption)}</p>`:''}</div><span class="qb-gc">${n} ${n===1?'set':'sets'}</span><div class="qb-ga">${qbArrow('prev',tid)}${qbArrow('next',tid)}</div></header><div class="carousel-track flex items-stretch gap-4 overflow-x-auto scroll-smooth pb-2" id="${tid}"></div></section>`;}
+function qbRestore(){const sec=qbSection(),tr=$('track-others');if(!sec||!tr)return;sec.querySelectorAll('.qb-group:not(.qb-more) [data-supabase-post]').forEach(c=>tr.appendChild(c))}
+function qbRegroup(){
+ const sec=qbSection(),root=sec&&sec.querySelector('.qb-groups'),more=$('track-others');if(!root||!more)return;
+ try{tagStaticCards()}catch(_){}
+ const subs=qbEff(),slugs=new Set(subs.map(s=>s.slug)),cards=[...sec.querySelectorAll('.note-card')];
+ const moreGroup=more.closest('.qb-group');
+ const by={};cards.forEach(c=>{const s=qbSlugOf(c,slugs);(by[s]=by[s]||[]).push(c)});
+ root.querySelectorAll('.qb-group:not(.qb-more)').forEach(g=>g.remove());
+ const frag=document.createDocumentFragment();
+ subs.forEach(s=>{const n=(by[s.slug]||[]).length,w=document.createElement('div');w.innerHTML=qbGroupHtml(s,'track-qb-'+s.slug,n);const g=w.firstElementChild;const tr=g.querySelector('.carousel-track');(by[s.slug]||[]).forEach(c=>tr.appendChild(c));frag.appendChild(g)});
+ root.insertBefore(frag,moreGroup||null);
+ (by['']||[]).forEach(c=>{if(c.parentElement!==more)more.appendChild(c)});
+ const chips=sec.querySelector('.qb-chips');
+ if(chips){const total=cards.length;if(qbSel!=='all'&&!slugs.has(qbSel))qbSel='all';
+  chips.innerHTML=`<button type="button" class="qb-chip${qbSel==='all'?' on':''}" data-qb="all" aria-pressed="${qbSel==='all'}"><span>All subjects</span><b>${total}</b></button>`+subs.map(s=>`<button type="button" class="qb-chip${qbSel===s.slug?' on':''}" data-qb="${esc(s.slug)}" aria-pressed="${qbSel===s.slug}" style="--ac:${qbColor(s.accent)}"><span class="material-symbols-outlined">${qbIcon(s.icon)}</span><span>${esc(s.name)}</span><b>${(by[s.slug]||[]).length}</b></button>`).join('');}
+ qbApplySel();bindCarousels(sec);
+}
+function qbApplySel(){const sec=qbSection();if(!sec)return;sec.querySelectorAll('.qb-group').forEach(g=>{g.hidden=!(qbSel==='all'||g.dataset.qbGroup===qbSel)});
+ sec.querySelectorAll('.qb-chip').forEach(c=>{const on=c.dataset.qb===qbSel;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)})}
+document.addEventListener('click',e=>{const c=e.target.closest('#section-QB .qb-chip');if(!c)return;qbSel=c.dataset.qb;qbApplySel()});
+async function qbLoad(){try{const [a,b]=await Promise.all([sb.from('qb_subsections').select('*').order('position',{ascending:true}),sb.from('qb_card_map').select('card_key,subsection_slug')]);
+ if(a.error||b.error)throw (a.error||b.error);qbSubs=(a.data||[]).map(r=>({slug:r.slug,name:r.name,caption:r.caption||'',icon:r.icon,accent:r.accent}));qbMap={};(b.data||[]).forEach(r=>qbMap[r.card_key]=r.subsection_slug);return true}
+ catch(e){console.info('Question Bank subsections: using the built-in layout.',e&&e.message);return false}}
+const __qbRender=renderDynamicRepository;
+renderDynamicRepository=function(){qbRestore();__qbRender.apply(this,arguments);try{qbRegroup()}catch(e){console.warn(e)}};
+
+/* ---- Admin > Subsections ---- */
+let qbDraft=null,qbAssign={};
+const qbSlugify=t=>String(t||'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'group';
+function qbCardList(){const sec=qbSection();if(!sec)return[];const slugs=new Set(qbEff().map(s=>s.slug));
+ return [...sec.querySelectorAll('.note-card')].filter(c=>c.dataset.postId).map(c=>({key:c.dataset.postId,title:(c.dataset.title||c.querySelector('h3')?.textContent||'').trim(),sub:qbSlugOf(c,slugs)}))}
+function openQbAdmin(){qbDraft=qbEff().map(s=>({slug:s.slug,name:s.name,caption:s.caption||'',icon:s.icon,accent:s.accent,_old:true}));
+ qbAssign={};qbCardList().forEach(c=>qbAssign[c.key]=c.sub);renderAdminSubsections()}
+function renderAdminSubsections(){const box=$('qbAdminBody');if(!box)return;if(!qbDraft)return openQbAdmin();
+ const cards=qbCardList();
+ box.innerHTML=`<div class="qba-list">${qbDraft.map((s,i)=>`<div class="qba-row" data-i="${i}" style="--ac:${qbColor(s.accent)}">
+  <div class="qba-top"><span class="qba-ic material-symbols-outlined">${qbIcon(s.icon)}</span><input class="admin-input" data-f="name" value="${esc(s.name)}" placeholder="Subsection name" maxlength="60" aria-label="Subsection name"/>
+  <div class="qba-btns"><button type="button" class="admin-secondary" data-act="up" ${i===0?'disabled':''} aria-label="Move up">&uarr;</button><button type="button" class="admin-secondary" data-act="down" ${i===qbDraft.length-1?'disabled':''} aria-label="Move down">&darr;</button><button type="button" class="admin-secondary" data-act="del" aria-label="Delete subsection">Delete</button></div></div>
+  <input class="admin-input" data-f="caption" value="${esc(s.caption)}" placeholder="Short line under the name (optional)" maxlength="90" aria-label="Short line"/>
+  <div class="qba-opts"><label>Icon <select class="admin-input" data-f="icon">${QB_ICONS.map(ic=>`<option value="${ic}"${ic===s.icon?' selected':''}>${ic.replace(/_/g,' ')}</option>`).join('')}</select></label><label>Colour <input type="color" data-f="accent" value="${qbColor(s.accent)}"/></label><span class="qba-n">${(n=>n+(n===1?' card':' cards'))(cards.filter(c=>qbAssign[c.key]===s.slug).length)}</span></div></div>`).join('')}</div>
+ <button type="button" class="admin-secondary" id="qbAdd">+ New subsection</button>
+ <h4 class="qba-h">Which subsection is each card in?</h4><p class="text-xs text-slate-400 mb-3">Cards you leave as "New additions" appear in the last panel.</p>
+ <div class="qba-cards">${cards.map(c=>`<label class="qba-card"><span>${esc(c.title)}</span><select class="admin-input" data-card="${esc(c.key)}"><option value="">New additions</option>${qbDraft.map(s=>`<option value="${esc(s.slug)}"${qbAssign[c.key]===s.slug?' selected':''}>${esc(s.name)}</option>`).join('')}</select></label>`).join('')}</div>
+ <div class="qba-save"><button type="button" class="admin-primary" id="qbSave">Save subsections</button><span id="qbMsg" role="status"></span></div>`;}
+document.addEventListener('input',e=>{const r=e.target.closest('#qbAdminBody .qba-row');if(!r||!qbDraft)return;const f=e.target.dataset.f;if(!f)return;const s=qbDraft[+r.dataset.i];s[f]=e.target.value;
+ if(f==='accent')r.style.setProperty('--ac',qbColor(s.accent));if(f==='icon'){const ic=r.querySelector('.qba-ic');if(ic)ic.textContent=qbIcon(s.icon)}});
+document.addEventListener('change',e=>{if(e.target.matches('#qbAdminBody [data-card]')){qbAssign[e.target.dataset.card]=e.target.value;document.querySelectorAll('#qbAdminBody .qba-n').forEach((n,i)=>{const k=Object.values(qbAssign).filter(v=>v===qbDraft[i].slug).length;n.textContent=k+(k===1?' card':' cards')})}
+ else if(e.target.matches('#qbAdminBody [data-f="name"]')){const i=+e.target.closest('.qba-row').dataset.i,sl=qbDraft[i].slug;document.querySelectorAll('#qbAdminBody [data-card] option').forEach(o=>{if(o.value===sl)o.textContent=qbDraft[i].name})}});
+document.addEventListener('click',async e=>{
+ if(e.target.closest('#qbAdd')){qbDraft.push({slug:'tmp'+Date.now().toString(36),tmp:true,name:'New subsection',caption:'',icon:'folder',accent:'#38bdf8'});renderAdminSubsections();return}
+ const b=e.target.closest('#qbAdminBody .qba-row [data-act]');
+ if(b){const i=+b.closest('.qba-row').dataset.i,a=b.dataset.act;
+  if(a==='up'&&i>0)[qbDraft[i-1],qbDraft[i]]=[qbDraft[i],qbDraft[i-1]];
+  if(a==='down'&&i<qbDraft.length-1)[qbDraft[i+1],qbDraft[i]]=[qbDraft[i],qbDraft[i+1]];
+  if(a==='del'){const s=qbDraft[i];if(!confirm('Delete "'+s.name+'"? Its cards move to New additions.'))return;Object.keys(qbAssign).forEach(k=>{if(qbAssign[k]===s.slug)qbAssign[k]=''});qbDraft.splice(i,1)}
+  renderAdminSubsections();return}
+ if(e.target.closest('#qbSave'))qbSave()});
+async function qbSave(){if(qbBusy)return;const msg=$('qbMsg'),btn=$('qbSave');
+ const names=qbDraft.map(s=>s.name.trim());if(names.some(n=>!n)){msg.textContent='Give every subsection a name.';msg.className='qba-err';return}
+ qbBusy=true;btn.disabled=true;msg.className='';msg.textContent='Saving…';
+ try{
+  const used=new Set(qbDraft.filter(s=>!s.tmp).map(s=>s.slug));
+  qbDraft.forEach(s=>{if(s.tmp){let b=qbSlugify(s.name),k=b,n=2;while(used.has(k)||k==='more')k=b+'-'+n++;used.add(k);Object.keys(qbAssign).forEach(c=>{if(qbAssign[c]===s.slug)qbAssign[c]=k});s.slug=k;s.tmp=false}});
+  const rows=qbDraft.map((s,i)=>({slug:s.slug,name:s.name.trim().slice(0,60),caption:(s.caption||'').trim().slice(0,90),icon:qbIcon(s.icon),accent:qbColor(s.accent),position:i}));
+  let r=await sb.from('qb_subsections').upsert(rows,{onConflict:'slug'});if(r.error)throw r.error;
+  const keep=new Set(rows.map(x=>x.slug)),old=await sb.from('qb_subsections').select('slug');if(old.error)throw old.error;
+  const gone=(old.data||[]).map(x=>x.slug).filter(x=>!keep.has(x));if(gone.length){r=await sb.from('qb_subsections').delete().in('slug',gone);if(r.error)throw r.error}
+  const mapRows=[],clear=[];Object.keys(qbAssign).forEach(k=>{const v=qbAssign[k];if(v&&keep.has(v))mapRows.push({card_key:k,subsection_slug:v});else clear.push(k)});
+  if(mapRows.length){r=await sb.from('qb_card_map').upsert(mapRows,{onConflict:'card_key'});if(r.error)throw r.error}
+  if(clear.length){r=await sb.from('qb_card_map').delete().in('card_key',clear);if(r.error)throw r.error}
+  qbSubs=rows.map(x=>({slug:x.slug,name:x.name,caption:x.caption,icon:x.icon,accent:x.accent}));qbMap={};mapRows.forEach(x=>qbMap[x.card_key]=x.subsection_slug);
+  qbRegroup();qbDraft=null;openQbAdmin();showToast('Subsections saved.','success');const m2=$('qbMsg');if(m2){m2.textContent='Saved.'}
+ }catch(e){msg.className='qba-err';msg.textContent='Could not save: '+(e&&e.message||e)+' If the qb_subsections table is missing, run the Question Bank SQL in Supabase first.'}
+ finally{qbBusy=false;const b2=$('qbSave');if(b2)b2.disabled=false}}
+qbLoad().then(ok=>{if(ok)qbRegroup()});
 verifySession();
 })();
 </script>
@@ -6624,10 +6740,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 <script>
-/* Question Bank: subject chips show one subject or all of them */
-(function(){var sec=document.getElementById('section-QB');if(!sec)return;var chips=sec.querySelectorAll('.qb-chip');
-function pick(k){chips.forEach(function(c){var on=c.dataset.qb===k;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)});
-sec.querySelectorAll('.qb-group').forEach(function(g){g.hidden=!(k==='all'||g.dataset.qbGroup===k)})}
-chips.forEach(function(c){c.addEventListener('click',function(){pick(c.dataset.qb)})});})();
+/* Question Bank chips keep working even if the data script cannot start (for example offline) */
+document.addEventListener('click',function(e){if(window.__qbMod)return;var c=e.target.closest('#section-QB .qb-chip');if(!c)return;var sec=document.getElementById('section-QB'),k=c.dataset.qb;
+sec.querySelectorAll('.qb-chip').forEach(function(x){var on=x===c;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+sec.querySelectorAll('.qb-group').forEach(function(g){g.hidden=!(k==='all'||g.dataset.qbGroup===k)})});
 </script>
 </body></html>
