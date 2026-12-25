@@ -997,8 +997,9 @@ body.overflow-x-hidden{overflow-x:clip!important;overflow-y:visible!important}
 .mm-brand-txt{display:flex;flex-direction:column;min-width:0}
 .mjw{display:inline-block;vertical-align:middle;width:min(100%,170px);aspect-ratio:643/189;background:currentColor;-webkit-mask:url(assets/website/mj-wordmark.png) left center/contain no-repeat;mask:url(assets/website/mj-wordmark.png) left center/contain no-repeat}
 .mm-title .mjw{width:150px}
-header nav a,header>div>a:last-child{white-space:nowrap}
-.mjw-nav .mjw{width:150px;height:44px;aspect-ratio:auto;color:#fff;transition:color .2s,filter .2s}.mjw-nav:hover .mjw{color:#7dd3fc;filter:drop-shadow(0 0 10px rgba(56,189,248,.45))}
+header nav a,header a[href*="t.me"],header a[href*="t.me"] *{white-space:nowrap}
+.mjw-nav{gap:12px;flex:none}.mjw-nav>*{flex:none}
+.mjw-nav .mjw{width:132px;height:40px;aspect-ratio:auto;color:#fff;transition:color .2s,filter .2s}.mjw-nav:hover .mjw{color:#7dd3fc;filter:drop-shadow(0 0 10px rgba(56,189,248,.45))}
 .top .who .mjw{width:128px;height:38px;aspect-ratio:auto;color:inherit}
 .dhead .mjw{width:150px;height:44px;aspect-ratio:auto}
 .lx-rt b .mjw{width:200px;height:58px;aspect-ratio:auto}
@@ -1623,7 +1624,9 @@ window.A139Ld=A139Ld;
 <header class="fixed top-0 inset-x-0 z-50 px-4 pt-3 pb-2 pointer-events-none">
 <div class="pointer-events-auto mx-auto bg-[#0b1021]/80 backdrop-blur-xl border border-white/10 rounded-full px-4 sm:px-6 py-2.5 shadow-[0_8px_32px_rgba(0,0,0,0.6)] flex items-center justify-between gap-4 transition-all duration-300 max-w-7xl">
 <!-- Brand & Identity Monogram -->
-<a class="group flex items-center focus:outline-none cursor-pointer mjw-nav" data-path="about" href="https://ahmed-istiaq.github.io/ahmeds_portfolio/" aria-label="Ahmed’s MedJournal"><span class="mjw" role="img" aria-label="Ahmed’s MedJournal"></span></a>
+<a class="group flex items-center gap-3 focus:outline-none cursor-pointer mjw-nav" data-path="about" aria-label="Ahmed’s MedJournal" href="https://ahmed-istiaq.github.io/ahmeds_portfolio/">
+<div class="w-9 h-9 rounded-full bg-gradient-to-tr from-sky-500/20 to-indigo-500/20 border border-sky-400/40 flex items-center justify-center text-sky-400 group-hover:scale-105 group-hover:border-sky-400 group-hover:shadow-[0_0_16px_rgba(56,189,248,0.5)] transition-all duration-300 overflow-hidden"><img decoding="async" loading="lazy" alt="Ahmed Istiaq Logo" class="w-full h-full object-cover rounded-full" src="assets/website/photo_2026-07-11_22-48-50.jpg"/></div>
+<span class="mjw" role="img" aria-label="Ahmed’s MedJournal"></span></a>
 <!-- Central Nav Pills -->
 <nav class="hidden md:flex items-center gap-1 bg-[#030712]/60 border border-white/5 rounded-full p-1 shadow-inner backdrop-blur-md">
 <a class="px-3.5 py-1.5 rounded-full text-slate-300 text-xs font-medium hover:text-white hover:bg-white/5 transition-all cursor-pointer" data-path="about" href="https://ahmed-istiaq.github.io/" target="_blank">Overview </a>
@@ -6125,13 +6128,13 @@ setTimeout(refreshCarousels,1000);
 <header class="top">
   <button id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><span class="bars"><i></i><i></i><i></i></span><span class="mlabel">Menu</span></button>
   <button id="revBtn" class="rev" type="button" aria-pressed="false" aria-label="Reverse scroll direction"><span class="material-symbols-outlined">swap_vert</span><span class="rl">Reverse scroll</span></button>
-  <a class="who" href="#" aria-label="Ahmed’s MedJournal, home"><span class="mjw" role="img" aria-label="Ahmed’s MedJournal"></span></a>
+  <a class="who" href="#" aria-label="Ahmed’s MedJournal, home"><span class="mjw" role="img" aria-label="Ahmed’s MedJournal"></span><img src="assets/website/logo.jpg" alt=""></a>
 </header>
 
 <div id="marq" hidden aria-label="Recent posts"><div class="mq-label"><span>LATEST</span></div><div class="mq-view"><div class="mq-track" id="mqTrack"></div></div></div>
 <div id="veil"></div>
 <aside id="drawer" aria-hidden="true">
-  <div class="dhead"><div><span class="mjw" role="img" aria-label="Ahmed’s MedJournal"></span><small>MediNote library</small></div></div>
+  <div class="dhead"><img src="assets/website/logo.jpg" alt=""><div><span class="mjw" role="img" aria-label="Ahmed’s MedJournal"></span><small>MediNote library</small></div></div>
   <label class="dsearch"><span class="material-symbols-outlined">search</span><input class="qs" type="search" placeholder="Search books and notes" aria-label="Search all shelves"></label>
   <em class="hits"></em>
   <nav id="dnav"></nav>
