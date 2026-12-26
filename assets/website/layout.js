@@ -4,7 +4,7 @@
  var d=document,$=function(i){return d.getElementById(i)};
  var PAL={books:'#fbbf24',anatomy:'#38bdf8',physiology:'#fb7185',biochemistry:'#2dd4bf',histology:'#a78bfa',others:'#818cf8'},CYC=['#f472b6','#34d399','#60a5fa','#fb923c','#c084fc'];
  var ART={anatomy:'torso',physiology:'ecg',biochemistry:'dna',histology:'microscope',others:'books',books:'stethoscope'};
- var BIG={anatomy:1},WIDE={others:1,books:1};
+ var BIG={anatomy:1},WIDE={others:1,books:1},FULL={histology:1};
  var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
  var BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -30,7 +30,7 @@
   var sig=list.map(function(b){return b.dataset.filter+':'+tabCount(b)}).join('|');if(sig===bentoSig&&host.firstChild)return;bentoSig=sig;
   var total=list.reduce(function(n,b){return n+tabCount(b)},0);
   var html='<div class="aur-bh"><div><h2>Pick a subject</h2><p>'+total+' notes, atlases and question banks, sorted by subject.</p></div></div><div class="aur-grid">';
-  list.forEach(function(b,i){var s=b.dataset.filter,n=tabCount(b),ac=accent(s,i),th=thumbs(s),cls='aur-tile'+(BIG[s]?' big':WIDE[s]?' wide':'');
+  list.forEach(function(b,i){var s=b.dataset.filter,n=tabCount(b),ac=accent(s,i),th=thumbs(s),cls='aur-tile'+(BIG[s]?' big':FULL[s]?' full':WIDE[s]?' wide':'');
    html+='<a class="'+cls+'" href="#/'+esc(s)+'" data-go="'+esc(s)+'" style="--ac:'+ac+';--i:'+i+'"><div class="aur-t-top"><span class="aur-t-ic"><span class="material-symbols-outlined">'+esc(iconOf(s))+'</span></span><span class="aur-t-n">'+n+(n===1?' POST':' POSTS')+'</span></div><div class="aur-t-b"><h3>'+esc(tabLabel(b))+'</h3>'+(descOf(s)?'<p>'+esc(descOf(s))+'</p>':'')+'<span class="aur-t-go">Open '+ARROW+'</span></div>'+(ART[s]?'<div class="aur-art a-'+ART[s]+'" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/website/img/art/'+ART[s]+'.webp"></div>':(th?'<div class="aur-th">'+th+'</div>':''))+'</a>'});
   html+='<a class="aur-tile cta" href="https://t.me/medinote_139" target="_blank" rel="noopener noreferrer" style="--i:'+list.length+'"><svg class="tg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.6c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.1 13.1 1.2 11.6c-1.1-.3-1.1-1.1.2-1.6L20.5 2.6c.9-.3 1.7.2 1.4 1.7z"/></svg><div class="aur-t-b"><h3>New notes land on Telegram first</h3><p>Join the channel to get every new post the moment it is published.</p><span class="aur-t-go">Join the channel '+ARROW+'</span></div></a></div>';
   host.innerHTML=html;
