@@ -1036,6 +1036,21 @@ header nav a,header a[href*="t.me"],header a[href*="t.me"] *{white-space:nowrap}
 .qba-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
 .qba-card{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);font-size:12px;color:#e2e8f0}
 .qba-save{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}#qbMsg{font-size:12px;color:#94a3b8}.qba-err{color:#fca5a5!important}
+
+/* compact Question Bank: one subject at a time, smaller cards */
+.qb-groups{gap:10px}
+.qb-group{padding:12px 12px 8px;border-radius:20px}
+.qb-group::before{top:14px;bottom:14px}
+.qb-gh{margin:0 0 10px 4px;gap:10px}
+.qb-gi{width:34px;height:34px;border-radius:11px}.qb-gi .material-symbols-outlined{width:18px;height:18px;font-size:18px;line-height:18px}
+.qb-gt h3{font-size:15px}.qb-gt p{margin-top:1px;font-size:11.5px}
+.qb-group .note-card{min-width:236px!important;max-width:236px!important}
+.qb-group .note-card>div.relative{height:96px!important}
+.qb-group .note-card>div:last-child{padding:10px 12px!important;gap:8px!important}
+.qb-group .note-card h3{font-size:13px!important;line-height:1.3}
+.qb-group .note-card p.line-clamp-2{font-size:11px;line-height:1.4}
+.qb-group .note-card>div:last-child>div:last-child{padding-top:8px!important}
+.qb-chips{padding-bottom:4px}.qb-chip{padding:7px 12px}.qb-group .note-card a[href]{white-space:nowrap}.qb-group .note-card a[href] span:first-child{white-space:nowrap}
 .mjw-nav{gap:12px;flex:none}.mjw-nav>*{flex:none}
 .mjw-nav .mjw{width:132px;height:40px;aspect-ratio:auto;color:#fff;transition:color .2s,filter .2s}.mjw-nav:hover .mjw{color:#7dd3fc;filter:drop-shadow(0 0 10px rgba(56,189,248,.45))}
 .top .who .mjw{width:128px;height:38px;aspect-ratio:auto;color:inherit}
@@ -3256,7 +3271,7 @@ window.A139Ld=A139Ld;
 </div>
 </div>
 </div>
-<div class="qb-chips" role="group" aria-label="Choose a subject"><button type="button" class="qb-chip on" data-qb="all" aria-pressed="true"><span>All subjects</span><b>11</b></button><button type="button" class="qb-chip" data-qb="prof" aria-pressed="false" style="--ac:#fbbf24"><span class="material-symbols-outlined">workspace_premium</span><span>1st Prof compiled</span><b>1</b></button><button type="button" class="qb-chip" data-qb="anatomy" aria-pressed="false" style="--ac:#38bdf8"><span class="material-symbols-outlined">accessibility_new</span><span>Anatomy</span><b>4</b></button><button type="button" class="qb-chip" data-qb="histo" aria-pressed="false" style="--ac:#a78bfa"><span class="material-symbols-outlined">biotech</span><span>Histology &amp; Embryology</span><b>1</b></button><button type="button" class="qb-chip" data-qb="physio" aria-pressed="false" style="--ac:#fb7185"><span class="material-symbols-outlined">monitor_heart</span><span>Physiology</span><b>3</b></button><button type="button" class="qb-chip" data-qb="biochem" aria-pressed="false" style="--ac:#2dd4bf"><span class="material-symbols-outlined">science</span><span>Biochemistry</span><b>2</b></button></div>
+<div class="qb-chips" role="group" aria-label="Choose a subject"><button type="button" class="qb-chip on" data-qb="prof" aria-pressed="true" style="--ac:#fbbf24"><span class="material-symbols-outlined">workspace_premium</span><span>1st Prof compiled</span><b>1</b></button><button type="button" class="qb-chip" data-qb="anatomy" aria-pressed="false" style="--ac:#38bdf8"><span class="material-symbols-outlined">accessibility_new</span><span>Anatomy</span><b>4</b></button><button type="button" class="qb-chip" data-qb="histo" aria-pressed="false" style="--ac:#a78bfa"><span class="material-symbols-outlined">biotech</span><span>Histology &amp; Embryology</span><b>1</b></button><button type="button" class="qb-chip" data-qb="physio" aria-pressed="false" style="--ac:#fb7185"><span class="material-symbols-outlined">monitor_heart</span><span>Physiology</span><b>3</b></button><button type="button" class="qb-chip" data-qb="biochem" aria-pressed="false" style="--ac:#2dd4bf"><span class="material-symbols-outlined">science</span><span>Biochemistry</span><b>2</b></button><button type="button" class="qb-chip" data-qb="all" aria-pressed="false"><span>Show all</span><b>11</b></button></div>
 <div class="qb-groups">
 <section class="qb-group" data-qb-group="prof" style="--ac:#fbbf24" aria-label="1st Prof compiled question banks">
 <header class="qb-gh"><span class="qb-gi"><span class="material-symbols-outlined">workspace_premium</span></span><div class="qb-gt"><h3>1st Prof compiled</h3><p>Every subject together, last 10 years</p></div><span class="qb-gc">1 set</span><div class="qb-ga"><button class="carousel-btn qb-arr" data-dir="prev" data-track="track-qb-prof" title="Previous" type="button"><span class="material-symbols-outlined">chevron_left</span></button><button class="carousel-btn qb-arr" data-dir="next" data-track="track-qb-prof" title="Next" type="button"><span class="material-symbols-outlined">chevron_right</span></button></div></header>
@@ -3281,7 +3296,7 @@ window.A139Ld=A139Ld;
 </div>
 </article>
 </div></section>
-<section class="qb-group" data-qb-group="anatomy" style="--ac:#38bdf8" aria-label="Anatomy question banks">
+<section class="qb-group" hidden data-qb-group="anatomy" style="--ac:#38bdf8" aria-label="Anatomy question banks">
 <header class="qb-gh"><span class="qb-gi"><span class="material-symbols-outlined">accessibility_new</span></span><div class="qb-gt"><h3>Anatomy</h3><p>Viva cards and term questions</p></div><span class="qb-gc">4 sets</span><div class="qb-ga"><button class="carousel-btn qb-arr" data-dir="prev" data-track="track-qb-anatomy" title="Previous" type="button"><span class="material-symbols-outlined">chevron_left</span></button><button class="carousel-btn qb-arr" data-dir="next" data-track="track-qb-anatomy" title="Next" type="button"><span class="material-symbols-outlined">chevron_right</span></button></div></header>
 <div class="carousel-track flex items-stretch gap-4 overflow-x-auto scroll-smooth pb-2" id="track-qb-anatomy">
 <article class="note-card min-w-[300px] max-w-[300px] sm:min-w-[340px] sm:max-w-[340px] flex flex-col rounded-2xl bg-[#0d1527]/60 border border-white/10 hover:border-sky-400/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(56,189,248,0.15)] group overflow-hidden" data-tags="Question Bank QB 1st prof RMU viva Anatomy Thorax" data-title="THORAX Prof Viva Card Questions" id="thorax-prof-viva-cards">
@@ -3361,7 +3376,7 @@ window.A139Ld=A139Ld;
 </div>
 </article>
 </div></section>
-<section class="qb-group" data-qb-group="histo" style="--ac:#a78bfa" aria-label="Histology and Embryology question banks">
+<section class="qb-group" hidden data-qb-group="histo" style="--ac:#a78bfa" aria-label="Histology and Embryology question banks">
 <header class="qb-gh"><span class="qb-gi"><span class="material-symbols-outlined">biotech</span></span><div class="qb-gt"><h3>Histology &amp; Embryology</h3><p>Term questions</p></div><span class="qb-gc">1 set</span><div class="qb-ga"><button class="carousel-btn qb-arr" data-dir="prev" data-track="track-qb-histo" title="Previous" type="button"><span class="material-symbols-outlined">chevron_left</span></button><button class="carousel-btn qb-arr" data-dir="next" data-track="track-qb-histo" title="Next" type="button"><span class="material-symbols-outlined">chevron_right</span></button></div></header>
 <div class="carousel-track flex items-stretch gap-4 overflow-x-auto scroll-smooth pb-2" id="track-qb-histo">
 <article class="note-card min-w-[300px] max-w-[300px] sm:min-w-[340px] sm:max-w-[340px] flex flex-col rounded-2xl bg-[#0d1527]/60 border border-white/10 hover:border-sky-400/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(56,189,248,0.15)] group overflow-hidden" data-tags="Question QB Bank embryo embryology Histo 1st first term" data-title="Histotology &amp; Embryology QB (1st Term)">
@@ -3384,7 +3399,7 @@ window.A139Ld=A139Ld;
 </div>
 </article>
 </div></section>
-<section class="qb-group" data-qb-group="physio" style="--ac:#fb7185" aria-label="Physiology question banks">
+<section class="qb-group" hidden data-qb-group="physio" style="--ac:#fb7185" aria-label="Physiology question banks">
 <header class="qb-gh"><span class="qb-gi"><span class="material-symbols-outlined">monitor_heart</span></span><div class="qb-gt"><h3>Physiology</h3><p>Item-wise and term questions</p></div><span class="qb-gc">3 sets</span><div class="qb-ga"><button class="carousel-btn qb-arr" data-dir="prev" data-track="track-qb-physio" title="Previous" type="button"><span class="material-symbols-outlined">chevron_left</span></button><button class="carousel-btn qb-arr" data-dir="next" data-track="track-qb-physio" title="Next" type="button"><span class="material-symbols-outlined">chevron_right</span></button></div></header>
 <div class="carousel-track flex items-stretch gap-4 overflow-x-auto scroll-smooth pb-2" id="track-qb-physio">
 <article class="note-card min-w-[300px] max-w-[300px] sm:min-w-[340px] sm:max-w-[340px] flex flex-col rounded-2xl bg-[#0d1527]/60 border border-white/10 hover:border-sky-400/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(56,189,248,0.15)] group overflow-hidden" data-tags="Question QB Bank physiology 1st first term card item-wise" data-title="Physiology QB Item wise (Card-1)">
@@ -3445,7 +3460,7 @@ window.A139Ld=A139Ld;
 </div>
 </article>
 </div></section>
-<section class="qb-group" data-qb-group="biochem" style="--ac:#2dd4bf" aria-label="Biochemistry question banks">
+<section class="qb-group" hidden data-qb-group="biochem" style="--ac:#2dd4bf" aria-label="Biochemistry question banks">
 <header class="qb-gh"><span class="qb-gi"><span class="material-symbols-outlined">science</span></span><div class="qb-gt"><h3>Biochemistry</h3><p>Term questions</p></div><span class="qb-gc">2 sets</span><div class="qb-ga"><button class="carousel-btn qb-arr" data-dir="prev" data-track="track-qb-biochem" title="Previous" type="button"><span class="material-symbols-outlined">chevron_left</span></button><button class="carousel-btn qb-arr" data-dir="next" data-track="track-qb-biochem" title="Next" type="button"><span class="material-symbols-outlined">chevron_right</span></button></div></header>
 <div class="carousel-track flex items-stretch gap-4 overflow-x-auto scroll-smooth pb-2" id="track-qb-biochem">
 <article class="note-card min-w-[300px] max-w-[300px] sm:min-w-[340px] sm:max-w-[340px] flex flex-col rounded-2xl bg-[#0d1527]/60 border border-white/10 hover:border-sky-400/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(56,189,248,0.15)] group overflow-hidden" data-tags="Question QB Bank Biochemistry 1st first term" data-title="Biochemistry Question Bank (1st Term)">
@@ -3487,7 +3502,7 @@ window.A139Ld=A139Ld;
 </div>
 </article>
 </div></section>
-<section class="qb-group qb-more" data-qb-group="more" style="--ac:#94a3b8" aria-label="Newly added question banks">
+<section class="qb-group qb-more" hidden data-qb-group="more" style="--ac:#94a3b8" aria-label="Newly added question banks">
 <header class="qb-gh"><span class="qb-gi"><span class="material-symbols-outlined">new_releases</span></span><div class="qb-gt"><h3>New additions</h3><p>Freshly uploaded question banks</p></div><div class="qb-ga"><button class="carousel-btn qb-arr" data-dir="prev" data-track="track-others" title="Previous" type="button"><span class="material-symbols-outlined">chevron_left</span></button><button class="carousel-btn qb-arr" data-dir="next" data-track="track-others" title="Next" type="button"><span class="material-symbols-outlined">chevron_right</span></button></div></header>
 <div class="carousel-track flex items-stretch gap-4 overflow-x-auto scroll-smooth pb-2" id="track-others"></div></section>
 </div>
@@ -5897,7 +5912,7 @@ const QB_DEFAULTS=[
  {slug:'physio',name:'Physiology',caption:'Item-wise and term questions',icon:'monitor_heart',accent:'#fb7185'},
  {slug:'biochem',name:'Biochemistry',caption:'Term questions',icon:'science',accent:'#2dd4bf'}
 ];
-let qbSubs=null,qbMap={},qbSel='all',qbBusy=false;
+let qbSubs=null,qbMap={},qbSel='',qbBusy=false;
 const qbSection=()=>$('section-QB');
 const qbEff=()=>(qbSubs&&qbSubs.length?qbSubs:QB_DEFAULTS).map((s,i)=>Object.assign({position:i},s));
 const qbColor=v=>/^#[0-9a-fA-F]{6}$/.test(v||'')?v:'#38bdf8';
@@ -5922,12 +5937,12 @@ function qbRegroup(){
  root.insertBefore(frag,moreGroup||null);
  (by['']||[]).forEach(c=>{if(c.parentElement!==more)more.appendChild(c)});
  const chips=sec.querySelector('.qb-chips');
- if(chips){const total=cards.length;if(qbSel!=='all'&&!slugs.has(qbSel))qbSel='all';
-  chips.innerHTML=`<button type="button" class="qb-chip${qbSel==='all'?' on':''}" data-qb="all" aria-pressed="${qbSel==='all'}"><span>All subjects</span><b>${total}</b></button>`+subs.map(s=>`<button type="button" class="qb-chip${qbSel===s.slug?' on':''}" data-qb="${esc(s.slug)}" aria-pressed="${qbSel===s.slug}" style="--ac:${qbColor(s.accent)}"><span class="material-symbols-outlined">${qbIcon(s.icon)}</span><span>${esc(s.name)}</span><b>${(by[s.slug]||[]).length}</b></button>`).join('');}
+ if(chips){const total=cards.length,nMore=(by['']||[]).length;if(!qbSel||(qbSel!=='all'&&qbSel!=='more'&&!slugs.has(qbSel))||(qbSel==='more'&&!nMore))qbSel=subs[0]?subs[0].slug:'all';
+  chips.innerHTML=subs.map(s=>`<button type="button" class="qb-chip${qbSel===s.slug?' on':''}" data-qb="${esc(s.slug)}" aria-pressed="${qbSel===s.slug}" style="--ac:${qbColor(s.accent)}"><span class="material-symbols-outlined">${qbIcon(s.icon)}</span><span>${esc(s.name)}</span><b>${(by[s.slug]||[]).length}</b></button>`).join('')+(nMore?`<button type="button" class="qb-chip${qbSel==='more'?' on':''}" data-qb="more" aria-pressed="${qbSel==='more'}" style="--ac:#94a3b8"><span class="material-symbols-outlined">new_releases</span><span>New</span><b>${nMore}</b></button>`:'')+`<button type="button" class="qb-chip${qbSel==='all'?' on':''}" data-qb="all" aria-pressed="${qbSel==='all'}"><span>Show all</span><b>${total}</b></button>`;}
  qbApplySel();bindCarousels(sec);
 }
 function qbApplySel(){const sec=qbSection();if(!sec)return;sec.querySelectorAll('.qb-group').forEach(g=>{g.hidden=!(qbSel==='all'||g.dataset.qbGroup===qbSel)});
- sec.querySelectorAll('.qb-chip').forEach(c=>{const on=c.dataset.qb===qbSel;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)})}
+ sec.querySelectorAll('.qb-chip').forEach(c=>{const on=c.dataset.qb===qbSel;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)});requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))}
 document.addEventListener('click',e=>{const c=e.target.closest('#section-QB .qb-chip');if(!c)return;qbSel=c.dataset.qb;qbApplySel()});
 async function qbLoad(){try{const [a,b]=await Promise.all([sb.from('qb_subsections').select('*').order('position',{ascending:true}),sb.from('qb_card_map').select('card_key,subsection_slug')]);
  if(a.error||b.error)throw (a.error||b.error);qbSubs=(a.data||[]).map(r=>({slug:r.slug,name:r.name,caption:r.caption||'',icon:r.icon,accent:r.accent}));qbMap={};(b.data||[]).forEach(r=>qbMap[r.card_key]=r.subsection_slug);return true}
@@ -6743,6 +6758,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* Question Bank chips keep working even if the data script cannot start (for example offline) */
 document.addEventListener('click',function(e){if(window.__qbMod)return;var c=e.target.closest('#section-QB .qb-chip');if(!c)return;var sec=document.getElementById('section-QB'),k=c.dataset.qb;
 sec.querySelectorAll('.qb-chip').forEach(function(x){var on=x===c;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
-sec.querySelectorAll('.qb-group').forEach(function(g){g.hidden=!(k==='all'||g.dataset.qbGroup===k)})});
+sec.querySelectorAll('.qb-group').forEach(function(g){g.hidden=!(k==='all'||g.dataset.qbGroup===k)});requestAnimationFrame(function(){window.dispatchEvent(new Event('resize'))})});
 </script>
 </body></html>
