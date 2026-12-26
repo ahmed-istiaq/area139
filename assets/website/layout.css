@@ -80,3 +80,30 @@ body:not([data-v="home"]):not([data-v=""]) .qb-gc{display:inline-block}
  #enableNotificationsBtn{bottom:calc(var(--aur-tab-h) + 22px)!important}
 }
 @media(prefers-reduced-motion:reduce){.aur-tile{animation:none}.aur-tile,.aur-th img{transition:none}}
+
+/* ---- generated artwork (black backgrounds blended away with screen) ---- */
+.aur-bg::before{content:"";position:absolute;inset:-6%;background:url(img/art/aurora.webp) center/cover no-repeat;mix-blend-mode:screen;opacity:.5;animation:aurDrift 40s ease-in-out infinite alternate;will-change:transform}
+@keyframes aurDrift{from{transform:translate3d(-2.5%,0,0) scale(1.04)}to{transform:translate3d(2.5%,-1.5%,0) scale(1.12)}}
+.aur-art{position:absolute;right:6px;bottom:6px;width:46%;max-width:210px;z-index:0;pointer-events:none}
+.aur-art img{display:block;width:100%;height:auto;animation:aurBob 7s ease-in-out infinite alternate;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .6s;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--ac) 45%,transparent))}
+.aur-tile:nth-child(2n) .aur-art img{animation-duration:8.5s;animation-delay:-3s}.aur-tile:nth-child(3n) .aur-art img{animation-duration:6.2s;animation-delay:-1.5s}
+.aur-tile:hover .aur-art img{transform:scale(1.1) rotate(-4deg);filter:drop-shadow(0 0 28px var(--ac)) brightness(1.15)}
+@keyframes aurBob{from{translate:0 4px}to{translate:0 -8px}}
+.aur-tile.big .aur-art{width:50%;max-width:none;right:2%;bottom:0;top:6%;display:flex;align-items:center;justify-content:center}.aur-tile.big .aur-art img{width:auto;max-width:100%;max-height:100%}
+.aur-tile.wide .aur-art{width:26%;max-width:200px;right:14px;bottom:8px}
+.aur-art.a-ecg{width:64%;max-width:none;right:-6px;bottom:0;opacity:.95}
+.aur-art.a-books{width:24%}.aur-art.a-stethoscope{width:22%;right:18px}
+.aur-t-b{position:relative;z-index:1}
+.aur-hero-art{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:0}
+.aur-hero-art img{position:absolute;will-change:transform}
+.aur-hero-art .h-heart{right:-2%;top:-14%;width:330px;opacity:.5;animation:aurBeat 3.2s ease-in-out infinite}
+.aur-hero-art .h-steth{left:40%;bottom:-22%;width:200px;opacity:.38;animation:aurBob 9s ease-in-out infinite alternate}
+@keyframes aurBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.055)}24%{transform:scale(1)}36%{transform:scale(1.035)}50%{transform:scale(1)}}
+@media(max-width:900px){.aur-hero-art .h-heart{width:220px;top:-8%;opacity:.38}.aur-hero-art .h-steth{display:none}}
+@media(max-width:560px){.aur-art{display:block;width:36%;opacity:.9}.aur-tile.big .aur-art{width:38%}.aur-art.a-ecg{width:70%}.aur-tile.wide .aur-art{width:30%}.aur-hero-art .h-heart{width:170px}.aur-bg::before{opacity:.38}}
+@media(prefers-reduced-motion:reduce){.aur-bg::before,.aur-art img,.aur-hero-art img{animation:none!important}}
+.aur-t-top{position:relative;z-index:2}
+.aur-tile:not(.big):not(.wide):not(.cta) .aur-art{width:34%;right:6px;bottom:6px}
+.aur-tile:not(.big):not(.wide) .aur-art.a-ecg{width:58%;right:0}
+.aur-tile:not(.big):not(.wide):not(.cta) .aur-t-b{max-width:66%}
+.aur-tile:not(.big):not(.wide) .aur-t-b:has(+ .aur-art.a-ecg){max-width:100%}
