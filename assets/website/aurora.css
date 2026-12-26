@@ -59,3 +59,4 @@ footer::before{content:"";position:absolute;top:-1px;left:0;right:0;height:2px;b
 .aur-hasgl .aur-bg canvas.aur-wave{display:none}
 .aur-bg canvas.aur-gl{opacity:1;-webkit-mask-image:none;mask-image:none}
 /* hero body stays opaque so the rotating border beam only shows on the 1.5px edge */
+.aur-bg canvas.aur-gl{opacity:.7}

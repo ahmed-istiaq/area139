@@ -22,6 +22,7 @@
 
  /* ---- hero art ---- */
  function heroArt(){var b=d.querySelector('.stitch-beam-card .stitch-card-body');if(!b||b.querySelector('.aur-hero-art'))return;var e=d.createElement('div');e.className='aur-hero-art';e.setAttribute('aria-hidden','true');e.innerHTML='<img class="h-heart" alt="" decoding="async" src="assets/website/img/art/heart.webp"><img class="h-steth" alt="" decoding="async" src="assets/website/img/art/stethoscope.webp">';b.insertBefore(e,b.firstChild)}
+ function viewAll(){[].slice.call(d.querySelectorAll('#repositoryCarousels .category-block[data-category]')).forEach(function(b){if(b.querySelector('.aur-all'))return;var h=b.querySelector(':scope > div:first-child');if(!h)return;var a=d.createElement('a');a.className='aur-all';a.href='#/'+b.dataset.category;a.dataset.go=b.dataset.category;a.innerHTML='View all '+ARROW;var btns=h.querySelector(':scope > div:last-child');h.insertBefore(a,btns&&btns!==h.firstElementChild?btns:null)})}
  /* ---- bento ---- */
  var bentoSig='';
  function buildBento(){
@@ -50,7 +51,7 @@
 
  /* ---- state sync ---- */
  var last='',first=true;
- function sync(){
+ function sync(){viewAll();
   var v=view();d.body.dataset.v=v;
   if(v==='home')buildBento();
   updateHead(v);updateTabs(v);
@@ -84,7 +85,7 @@
   d.body.appendChild(t);
   t.addEventListener('click',function(e){var x=e.target.closest('[data-t]');if(!x)return;var k=x.dataset.t;
    if(k==='home')goHome();
-   else if(k==='subjects'){goHome();setTimeout(function(){var g=$('aurBento');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})},60)}
+   else if(k==='subjects'){goHome();setTimeout(function(){var g=$('repositoryCarousels');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})},60)}
    else if(k==='qb')goSubject('others');
    else if(k==='search'){var i=$('repositorySearch');if(dock)dock.scrollIntoView({behavior:'smooth',block:'start'});if(i)setTimeout(function(){i.focus()},300)}});
   /* clicks */
@@ -100,6 +101,6 @@
   var mo=new MutationObserver(queue);
   if(tabHost)mo.observe(tabHost,{attributes:true,attributeFilter:['class'],childList:true,subtree:true,characterData:true});
   mo.observe(car,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
-  d.body.dataset.v='home';heroArt();sync();setTimeout(function(){fromHash();queue()},400);setTimeout(queue,1500);
+  d.body.dataset.v='home';heroArt();viewAll();sync();setTimeout(function(){fromHash();queue()},400);setTimeout(queue,1500);
  });
 })();

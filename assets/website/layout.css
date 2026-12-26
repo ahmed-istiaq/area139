@@ -2,12 +2,12 @@
 :root{--aur-tab-h:68px}
 
 /* ---- views (set by layout.js on <body data-v="home|subject|search">) ---- */
-body[data-v="home"] #repositoryCarousels{display:none}
+
 body:not([data-v="home"]):not([data-v=""]) .stitch-beam-card,
 body[data-v="subject"] #anatomy-vault,body[data-v="subject"] #about-site,
 body[data-v="search"] #anatomy-vault,body[data-v="search"] #about-site{display:none}
 #aurBento,#aurHead{display:none}
-body[data-v="home"] #aurBento{display:block}
+
 body[data-v="subject"] #aurHead,body[data-v="search"] #aurHead{display:flex}
 
 /* ---- bento home ---- */
@@ -114,3 +114,8 @@ body:not([data-v="home"]):not([data-v=""]) .qb-gc{display:inline-block}
 .aur-tile.full .aur-art img{height:100%;width:auto}
 @media(max-width:560px){.aur-tile.full{min-height:150px}.aur-tile.full .aur-t-b{max-width:62%}.aur-tile.full .aur-art{height:130%;top:-15%;right:2%;width:auto}}
 .aur-tile:not(.big):not(.wide):not(.full) .aur-art.a-ecg{width:46%;bottom:2px;right:4px;opacity:.85}
+
+/* home keeps the library shelves; the subject tiles stay available through the chips, "View all" links and the phone tab bar */
+.aur-all{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:10px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:650;text-decoration:none;color:#cfe3ff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);white-space:nowrap;transition:background .25s,transform .25s,border-color .25s}
+.aur-all svg{width:13px;height:13px;transition:transform .25s}.aur-all:hover{background:rgba(56,189,248,.18);border-color:rgba(56,189,248,.5)}.aur-all:hover svg{transform:translateX(3px)}
+body:not([data-v="home"]) .aur-all{display:none}
