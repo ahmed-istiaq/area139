@@ -119,8 +119,7 @@ body:not([data-v="home"]):not([data-v=""]) .qb-gc{display:inline-block}
 .aur-all svg{width:13px;height:13px;transition:transform .25s}.aur-all:hover{background:rgba(56,189,248,.18);border-color:rgba(56,189,248,.5)}.aur-all:hover svg{transform:translateX(3px)}
 body:not([data-v="home"]) .aur-all{display:none}
 
-/* ---- compact cards: no description, shorter cover ---- */
-.category-block:not(#section-QB) .note-card p.line-clamp-2{display:none!important}
-.category-block:not(#section-QB) .note-card>div.relative{height:146px!important}
+/* ---- slightly compact cards ---- */
+.category-block:not(#section-QB) .note-card>div.relative{height:164px!important}
 .category-block:not(#section-QB) .note-card>div:last-child{padding:13px 14px 14px!important;gap:10px!important}
 .category-block:not(#section-QB) .note-card h3{font-size:.98rem!important;line-height:1.3}
