@@ -16,7 +16,7 @@
   }
 
   /* spotlight on cards and panels, 3D tilt on note cards */
-  var SPOT='.note-card,.qb-group';
+  var SPOT='.note-card,.qb-group,.aur-tile';
   d.addEventListener('pointermove',function(e){
    var el=e.target.closest&&e.target.closest(SPOT);if(!el)return;
    var r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
