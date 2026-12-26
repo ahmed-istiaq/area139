@@ -82,7 +82,6 @@ body:not([data-v="home"]):not([data-v=""]) .qb-gc{display:inline-block}
 @media(prefers-reduced-motion:reduce){.aur-tile{animation:none}.aur-tile,.aur-th img{transition:none}}
 
 /* ---- generated artwork (black backgrounds blended away with screen) ---- */
-.aur-bg::before{content:"";position:absolute;inset:-6%;background:url(img/art/aurora.webp) center/cover no-repeat;mix-blend-mode:screen;opacity:.5;animation:aurDrift 40s ease-in-out infinite alternate;will-change:transform}
 @keyframes aurDrift{from{transform:translate3d(-2.5%,0,0) scale(1.04)}to{transform:translate3d(2.5%,-1.5%,0) scale(1.12)}}
 .aur-art{position:absolute;right:6px;bottom:6px;width:46%;max-width:210px;z-index:0;pointer-events:none}
 .aur-art img{display:block;width:100%;height:auto;animation:aurBob 7s ease-in-out infinite alternate;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .6s;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--ac) 45%,transparent))}
