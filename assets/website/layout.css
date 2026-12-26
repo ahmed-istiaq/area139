@@ -119,7 +119,10 @@ body:not([data-v="home"]):not([data-v=""]) .qb-gc{display:inline-block}
 .aur-all svg{width:13px;height:13px;transition:transform .25s}.aur-all:hover{background:rgba(56,189,248,.18);border-color:rgba(56,189,248,.5)}.aur-all:hover svg{transform:translateX(3px)}
 body:not([data-v="home"]) .aur-all{display:none}
 
-/* ---- slightly compact cards ---- */
-.category-block:not(#section-QB) .note-card>div.relative{height:164px!important}
-.category-block:not(#section-QB) .note-card>div:last-child{padding:13px 14px 14px!important;gap:10px!important}
-.category-block:not(#section-QB) .note-card h3{font-size:.98rem!important;line-height:1.3}
+/* ---- cards: tall cover, tight text area ---- */
+.category-block:not(#section-QB) .note-card>div.relative{height:210px!important}
+.category-block:not(#section-QB) .note-card>div:last-child{padding:10px 14px 11px!important;gap:6px!important}
+.category-block:not(#section-QB) .note-card>div:last-child>div.space-y-1\.5{display:flex;flex-direction:column;gap:3px}
+.category-block:not(#section-QB) .note-card h3{font-size:.97rem!important;line-height:1.25}
+.category-block:not(#section-QB) .note-card p.line-clamp-2{line-height:1.4!important;margin:0}
+.category-block:not(#section-QB) .note-card>div:last-child>div:last-child{padding-top:7px!important}
