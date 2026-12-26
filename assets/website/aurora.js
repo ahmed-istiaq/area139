@@ -63,13 +63,103 @@
  });
 })();
 
+/* Flowing glossy ribbon (WebGL, same look as the portfolio, recoloured teal/sky/violet). Falls back to the 2D curtains below. */
+(function(){
+ 'use strict';
+ var d=document;
+ function start(){
+  var bg=d.querySelector('.aur-bg');if(!bg||bg.querySelector('canvas.aur-gl'))return;
+  var cv=d.createElement('canvas');cv.className='aur-gl';cv.setAttribute('aria-hidden','true');
+  var gl=null;try{gl=cv.getContext('webgl',{antialias:false,alpha:true,premultipliedAlpha:true,powerPreference:'low-power'})}catch(e){}
+  if(!gl)return;
+  var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  var fs=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+ precision highp float;
+ #else
+ precision mediump float;
+ #endif
+ uniform vec2 R;uniform float T;uniform vec2 M;
+ float curve(float x,float k,float t){return .30*sin(x*1.15+k+t*.22)+.14*sin(x*2.3-k*1.7-t*.31)+.06*sin(x*4.1+k*.6+t*.5);}
+ float width(float x,float k,float t){return .17+.11*sin(x*1.6+k*2.+t*.27)+.05*sin(x*3.3+t*.4+k);}
+ vec3 ribbon(vec2 p,float k,float t,float str){
+  float x=p.x,c=curve(x,k,t),e=.004;
+  float c1=(curve(x+e,k,t)-curve(x-e,k,t))/(2.*e);
+  float w=width(x,k,t);
+  float dy=p.y-c;
+  float s=clamp(dy/w,-1.,1.);
+  float edge=1.-smoothstep(.86,1.,abs(dy/w));            /* soft silhouette */
+  if(edge<=0.)return vec3(0.);
+  float z=sqrt(max(1.-s*s,0.));
+  vec3 n=normalize(vec3(-c1*s*.7+.10*sin(x*9.+t*.9+k*3.),s,z+.001));
+  vec3 V=vec3(0.,0.,1.);
+  vec3 L1=normalize(vec3(-.55,.75,.6)),L2=normalize(vec3(.8,-.35,.45));
+  float d1=max(dot(n,L1),0.),d2=max(dot(n,L2),0.);
+  float sp1=pow(max(dot(reflect(-L1,n),V),0.),26.);
+  float sp2=pow(max(dot(reflect(-L2,n),V),0.),14.);
+  float fr=pow(1.-max(dot(n,V),0.),2.4);
+  
+  vec3 deep=vec3(.03,.10,.34),mid=mix(vec3(.10,.78,.74),vec3(.52,.36,.98),.5+.5*sin(x*1.1+k+t*.2)),hot=vec3(.40,.85,1.),cream=vec3(.88,.98,1.);
+  vec3 col=deep*(.25+d1*.9)+mid*(d1*d1*.85+d2*.45)+hot*fr*.8+cream*(sp1*1.25+sp2*.55);
+  /* thin dark bands across the surface to mimic glossy folds */
+  col*=.72+.28*sin(s*5.+x*3.+t*.5+k);
+  return col*edge*str;
+ }
+ void main(){
+  vec2 uv=(gl_FragCoord.xy*2.-R)/R.y;                      /* aspect-correct, y in -1..1 */
+  float t=T;
+  vec2 p=uv*1.15;
+  p+=M*vec2(.06,.04);
+  p=mat2(.96,-.28,.28,.96)*p;                              /* slight tilt */
+  p.x-=.1;p.y+=.28;                                        /* bias the ribbon low-left like a hero accent */
+  vec3 col=vec3(0.);
+  col+=ribbon(p+vec2(.0,.0),0.,t,1.0);
+  col+=ribbon(p*vec2(1.,1.)+vec2(.35,-.18),2.4,t*.9,.55);
+  col+=ribbon(p+vec2(-.4,.34),4.7,t*1.1,.38);
+  /* soft ember haze */
+  float h=exp(-length((uv-vec2(-.55,-.35))*vec2(.9,1.2))*1.6);
+  col+=vec3(.05,.35,.55)*h*.32;
+  /* vignette to black + fade toward the right/top so the copy stays readable */
+  float v=1.-smoothstep(.35,1.9,length(uv*vec2(.8,1.)));
+  col*=v;
+  col=col/(1.+col*.55);                                    /* gentle tone-map */
+  col=pow(col,vec3(.92));
+  float g=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);
+  col+=(g-.5)*.012;                                        /* film grain / anti-banding */
+  col=max(col,0.);float a=clamp(max(col.r,max(col.g,col.b))*1.15,0.,1.);gl_FragColor=vec4(col,a);
+ }`;
+  function mk(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null}
+  var v=mk(gl.VERTEX_SHADER,vs),f=mk(gl.FRAGMENT_SHADER,fs);if(!v||!f)return;
+  var pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
+  bg.insertBefore(cv,bg.firstChild);d.documentElement.classList.add('aur-hasgl');
+  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var uR=gl.getUniformLocation(pr,'R'),uT=gl.getUniformLocation(pr,'T'),uM=gl.getUniformLocation(pr,'M');
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,small=innerWidth<700;
+  var scale=Math.min(devicePixelRatio||1,small?1:1.25)*(small?.6:.7);
+  function size(){cv.width=Math.max(2,Math.round(innerWidth*scale));cv.height=Math.max(2,Math.round(innerHeight*scale));gl.viewport(0,0,cv.width,cv.height)}
+  var mx=0,my=0,tx=0,ty=0;
+  function draw(t){gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,t);gl.uniform2f(uM,mx,my);gl.drawArrays(gl.TRIANGLES,0,3)}
+  size();addEventListener('resize',function(){size();if(reduce)draw(4)});
+  addEventListener('pointermove',function(e){tx=e.clientX/innerWidth*2-1;ty=-(e.clientY/innerHeight*2-1)},{passive:true});
+  if(reduce){draw(4);return}
+  var last=0,t0=performance.now(),run=true,slow=0,adapted=false;
+  d.addEventListener('visibilitychange',function(){run=!d.hidden;if(run)requestAnimationFrame(loop)});
+  function loop(now){if(!run)return;var dt=now-last;last=now;
+   if(!adapted&&dt>34){if(++slow>25){scale*=.75;size();adapted=true}}else if(dt<=34)slow=Math.max(0,slow-1);
+   mx+=(tx-mx)*.04;my+=(ty-my)*.04;draw((now-t0)/1000*.85+2);requestAnimationFrame(loop)}
+  requestAnimationFrame(loop);
+ }
+ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else setTimeout(start,0);
+})();
+
 /* Real aurora: flowing light curtains drawn on a small canvas (cheap, blurred by CSS). */
 (function(){
  'use strict';
  var d=document;
  function start(){
   var bg=d.querySelector('.aur-bg');if(!bg||bg.querySelector('canvas.aur-wave'))return;
-  var cv=d.createElement('canvas');cv.className='aur-wave';cv.setAttribute('aria-hidden','true');bg.insertBefore(cv,bg.firstChild);
+  if(d.documentElement.classList.contains('aur-hasgl'))return;var cv=d.createElement('canvas');cv.className='aur-wave';cv.setAttribute('aria-hidden','true');bg.insertBefore(cv,bg.firstChild);
   var ctx=cv.getContext('2d');if(!ctx)return;
   var phone=matchMedia('(max-width:760px)').matches,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   var SC=phone?0.16:0.22,W=0,H=0;
