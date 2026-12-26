@@ -1072,6 +1072,8 @@ header nav a,header a[href*="t.me"],header a[href*="t.me"] *{white-space:nowrap}
 .qb-group .note-card>div:last-child>div:last-child{padding-top:4px!important;border-top:0!important;justify-content:flex-end!important}
 .qb-group .note-card>div:last-child>div:last-child>span{display:none}
 .qb-group .note-card a[href]{font-size:11px!important}
+/* the whole mini card is the link, so a thumb tap anywhere on it opens the file */
+.qb-group .note-card{position:relative;cursor:pointer}.qb-group .note-card a[href]::after{content:"";position:absolute;inset:0;z-index:3}
 @media(max-width:760px){
  .qb-group{display:block;padding:10px 10px 8px 12px}
  .qb-gh{display:flex;margin:0 0 8px;gap:8px}.qb-gt{flex:1}.qb-gc{display:none}
