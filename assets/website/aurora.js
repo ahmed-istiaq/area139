@@ -62,3 +62,42 @@
   }
  });
 })();
+
+/* Real aurora: flowing light curtains drawn on a small canvas (cheap, blurred by CSS). */
+(function(){
+ 'use strict';
+ var d=document;
+ function start(){
+  var bg=d.querySelector('.aur-bg');if(!bg||bg.querySelector('canvas.aur-wave'))return;
+  var cv=d.createElement('canvas');cv.className='aur-wave';cv.setAttribute('aria-hidden','true');bg.insertBefore(cv,bg.firstChild);
+  var ctx=cv.getContext('2d');if(!ctx)return;
+  var phone=matchMedia('(max-width:760px)').matches,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var SC=phone?0.16:0.22,W=0,H=0;
+  var RIB=[{c:[45,212,191],y:.30,a:.9,s:.55,p:0,h:.34},{c:[56,189,248],y:.38,a:.75,s:.40,p:2.1,h:.30},{c:[139,92,246],y:.26,a:.8,s:.30,p:4.0,h:.30},{c:[52,211,153],y:.44,a:.55,s:.62,p:1.2,h:.24}];
+  if(phone)RIB.length=3;
+  function size(){W=Math.max(80,Math.round(innerWidth*SC));H=Math.max(80,Math.round(innerHeight*SC));cv.width=W;cv.height=H}
+  size();addEventListener('resize',size);
+  function frame(t){
+   t=t/1000;ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
+   for(var k=0;k<RIB.length;k++){var r=RIB[k],step=2;
+    for(var x=0;x<W;x+=step){
+     var u=x/W,
+      wave=Math.sin(u*5.2+t*r.s+r.p)*.07+Math.sin(u*11+t*r.s*1.7+r.p*2)*.032+Math.sin(u*2.1-t*r.s*.6+r.p)*.06,
+      y0=(r.y+wave)*H,
+      ray=.55+.45*Math.sin(u*47+t*.9+r.p*3)*Math.sin(u*19-t*.5+k),
+      bright=(.5+.5*Math.sin(u*3.3+t*r.s*.8+r.p))*r.a*ray,
+      hh=r.h*H*(.8+.4*Math.sin(u*7+t*.4+k));
+     var g=ctx.createLinearGradient(0,y0-hh,0,y0+hh*.25);
+     g.addColorStop(0,'rgba('+r.c+',0)');g.addColorStop(.72,'rgba('+r.c+','+(bright*.5).toFixed(3)+')');g.addColorStop(.9,'rgba('+r.c+','+(bright*.85).toFixed(3)+')');g.addColorStop(1,'rgba('+r.c+',0)');
+     ctx.fillStyle=g;ctx.fillRect(x,y0-hh,step+.5,hh*1.25);
+    }
+   }
+  }
+  if(reduce){frame(6000);return}
+  var last=0,run=true;
+  function loop(ts){if(!run)return;if(ts-last>33){last=ts;frame(ts)}requestAnimationFrame(loop)}
+  d.addEventListener('visibilitychange',function(){run=!d.hidden;if(run)requestAnimationFrame(loop)});
+  requestAnimationFrame(loop);
+ }
+ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else setTimeout(start,0);
+})();
