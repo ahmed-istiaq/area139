@@ -1,18 +1,18 @@
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 /* Typography system: Bricolage Grotesque for display, Plus Jakarta Sans for reading. */
-:root{--f-d:"Bricolage Grotesque","Space Grotesk",system-ui,sans-serif;--f-b:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--ink:#f4f8ff;--ink2:#b4c3da;--ink3:#7f92ad}
-body{font-family:var(--f-b);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;line-height:1.6}
+:root{--f-d:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-b:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--ink:#eaf1fb;--ink2:#b9c6db;--ink3:#8a9bb5}
+body{font-size:15.5px;font-family:var(--f-b);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;line-height:1.6}
 h1,h2,h3,.font-display{font-family:var(--f-d)}
 h1,h2{text-wrap:balance}h3{text-wrap:balance}p{text-wrap:pretty}
 
 /* hero */
-.stitch-card-body h1{font-size:clamp(2.15rem,5vw,4rem)!important;line-height:1.02!important;letter-spacing:-.04em!important;font-weight:800!important;color:var(--ink)}
-.stitch-card-body h1 .bg-clip-text{font-style:normal!important;font-weight:800;background-size:220% 100%;animation:typShift 9s ease-in-out infinite alternate}
+.stitch-card-body h1{font-size:clamp(2rem,4.4vw,3.4rem)!important;line-height:1.12!important;letter-spacing:-.028em!important;font-weight:700!important;color:var(--ink)}
+.stitch-card-body h1 .bg-clip-text{font-style:normal!important;font-weight:700;background-size:220% 100%;animation:typShift 9s ease-in-out infinite alternate}
 @keyframes typShift{from{background-position:0 0}to{background-position:100% 0}}
 .stitch-card-body p.text-slate-300{font-size:clamp(1rem,1.35vw,1.14rem)!important;line-height:1.75!important;color:var(--ink2)!important;max-width:56ch}
 
 /* section titles */
-.category-block>div:first-child h2{font-size:clamp(1.45rem,2.8vw,2.1rem)!important;line-height:1.1;letter-spacing:-.03em;font-weight:700!important;background:linear-gradient(180deg,#fff 30%,#a5c3ee);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.category-block>div:first-child h2{font-size:clamp(1.45rem,2.8vw,2.1rem)!important;line-height:1.1;letter-spacing:-.022em;font-weight:700!important;background:linear-gradient(180deg,#fff 30%,#a5c3ee);-webkit-background-clip:text;background-clip:text;color:transparent!important}
 .category-block>div:first-child>div:first-child{gap:14px!important}
 .category-block>div:first-child>div:first-child>div:first-child{width:46px!important;height:46px!important;border-radius:16px!important}
 .category-block>div:first-child p{font-size:.9rem!important;line-height:1.55;color:var(--ink3)!important;margin-top:4px;max-width:62ch}
@@ -23,26 +23,30 @@ h1,h2{text-wrap:balance}h3{text-wrap:balance}p{text-wrap:pretty}
 .note-card p{line-height:1.55}
 
 /* bento + subject page */
-.aur-bh h2{font-family:var(--f-d);font-size:clamp(1.8rem,3.6vw,2.7rem)!important;line-height:1.05;letter-spacing:-.035em;font-weight:800}
+.aur-bh h2{font-family:var(--f-d);font-size:clamp(1.8rem,3.6vw,2.7rem)!important;line-height:1.05;letter-spacing:-.025em;font-weight:700}
 .aur-bh p{font-size:1rem;color:var(--ink2);margin-top:8px}
-.aur-t-b h3{font-family:var(--f-d);letter-spacing:-.025em;font-weight:700;font-size:1.3rem}
+.aur-t-b h3{font-family:var(--f-d);letter-spacing:-.018em;font-weight:700;font-size:1.25rem}
 .aur-tile.big .aur-t-b h3{font-size:clamp(1.9rem,3.2vw,2.6rem)!important;line-height:1}
 .aur-t-b p{font-size:.88rem;line-height:1.55;color:var(--ink2)}
-#aurHead h1{font-family:var(--f-d);font-size:clamp(1.8rem,4vw,2.9rem)!important;line-height:1.02;letter-spacing:-.04em;font-weight:800}
+#aurHead h1{font-family:var(--f-d);font-size:clamp(1.8rem,4vw,2.9rem)!important;line-height:1.12;letter-spacing:-.025em;font-weight:700}
 #aurHead p{font-size:.95rem;color:var(--ink2)}
 
 /* two-site section + misc headings */
-#anatomy-vault .av-head h2{font-family:var(--f-d)!important;font-size:clamp(2rem,4.6vw,3.3rem)!important;line-height:1.02!important;letter-spacing:-.04em!important;font-weight:800!important}
+#anatomy-vault .av-head h2{font-family:var(--f-d)!important;font-size:clamp(2rem,4.6vw,3.3rem)!important;line-height:1.12!important;letter-spacing:-.025em!important;font-weight:700!important}
 #anatomy-vault .av-lead{font-size:1.05rem!important;line-height:1.75!important;color:var(--ink2)!important;max-width:60ch}
 #about-site h2{font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:-.03em;line-height:1.1}
 #about-site p{color:var(--ink2);line-height:1.75}
 footer h2,footer h3{letter-spacing:-.02em}
 
-/* small labels: calmer than shouting caps */
-.text-\[10px\].font-mono{letter-spacing:.09em}
+/* small labels: plain readable sans instead of tiny mono caps */
+.font-mono,.aur-t-n,.qb-chip b,.aur-type{font-family:var(--f-b)!important;letter-spacing:.02em!important;font-weight:600}
+.font-mono.uppercase,.uppercase.font-mono *,.aur-t-n{text-transform:none!important}
+.font-mono.text-\[10px\],.font-mono.text-\[11px\]{font-size:11.5px!important}
+.note-card p{font-size:.84rem!important;color:var(--ink2)}
+.note-card h3{color:var(--ink)}
 
 /* subpages */
-main h1{font-family:var(--f-d);letter-spacing:-.04em;line-height:1.05}
+main h1{font-family:var(--f-d);letter-spacing:-.025em;line-height:1.05}
 main h2{font-family:var(--f-d);letter-spacing:-.025em}
 main p,main li{line-height:1.8}
 
